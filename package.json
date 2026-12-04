@@ -37,7 +37,7 @@
     "@parity-app/core": "workspace:*",
     "@parity-app/telemetry": "workspace:*",
     "@sentry/cli": "catalog:",
-    "@types/node": "^24.12.0",
+    "@types/node": "^24.19.4",
     "beachball": "catalog:",
     "knip": "catalog:",
     "typescript": "7.0.2",
@@ -45,7 +45,7 @@
     "vitest": "catalog:",
     "zod": "catalog:",
     "@betterapps/playbook": "github:betterapps-hq/playbook",
-    "rulesync": "43.5.0",
-    "skills": "1.7.6"
+    "rulesync": "43.18.0",
+    "skills": "1.9.1"
   }
 }

@@ -11,13 +11,13 @@
   "dependencies": {
     "@buildkitgg/shadcn": "link:../../apps/desktop/node_modules/.buildkit/shadcn",
     "@parity-app/presence-colors": "workspace:*",
-    "lucide-react": "^1.66.0"
+    "lucide-react": "^1.85.0"
   },
   "peerDependencies": {
     "react": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "react": "^19.3.1"
   }
 }

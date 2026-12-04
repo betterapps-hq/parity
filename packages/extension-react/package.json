@@ -19,8 +19,8 @@
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@storybook/react": "10.6.5",
-    "@types/react": "^19.3.0",
+    "@storybook/react": "10.6.9",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "happy-dom": "catalog:",
     "react": "^19.3.1",
