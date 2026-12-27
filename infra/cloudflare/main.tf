@@ -62,7 +62,8 @@ data "cloudflare_zone" "tryparity" {
 
 # Parity's service, apps/portal (PAR-947, docs/proposals/service.md): a Worker for staging and one for production, the
 # token that deploys them, and the settings cd-portal.yml's and preview.yml's web templates read. Production is served
-# at api.tryparity.dev only. A pull request's preview is a preview of staging's Worker.
+# at api.tryparity.dev only, and staging at staging.tryparity.dev (PAR-1338). A pull request's preview is a preview of
+# staging's Worker.
 module "portal" {
   source = "git::https://github.com/betterapps-hq/pipelines.git//terraform/cloudflare-web?ref=main"
 
@@ -71,8 +72,15 @@ module "portal" {
   name_prefix = "parity-portal"
 
   environments = {
-    # Nothing else uses staging, so the module makes and owns it.
-    staging = { manage_environment = true }
+    # Nothing else uses staging, so the module makes and owns it. Its workers.dev address stays on beside its domain,
+    # since previews need it.
+    staging = {
+      manage_environment = true
+      custom_domain = {
+        zone_id  = data.cloudflare_zone.tryparity.zone_id
+        hostname = "staging.tryparity.dev"
+      }
+    }
     # production exists already, so the module only writes its WEB_ settings into it.
     production = {
       custom_domain = {

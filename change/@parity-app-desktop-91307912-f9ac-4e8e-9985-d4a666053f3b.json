@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "development copies reach staging at staging.tryparity.dev",
+  "packageName": "@parity-app/desktop",
+  "email": "ajcraswell@gmail.com",
+  "dependentChangeType": "none"
+}
