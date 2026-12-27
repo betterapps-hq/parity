@@ -870,7 +870,7 @@ const packaged = isPackaged(app.isPackaged, environment.PARITY_DEV_RUNNER)
  * Parity's own service: an installed copy uses production's, and a development copy staging's, which takes the same
  * sign-in. It searches with the sources' keys (PAR-131) and finishes a sign-in after choosing an organization (PAR-1143).
  */
-const serviceAddress = packaged ? "https://api.tryparity.dev" : "https://parity-portal-staging.hoa-preview.workers.dev"
+const serviceAddress = packaged ? "https://api.tryparity.dev" : "https://staging.tryparity.dev"
 
 const accountChanged = (state: AccountState) => {
   for (const window of appWindows()) {
