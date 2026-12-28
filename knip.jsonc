@@ -23,7 +23,7 @@
         "src/renderer/{main.tsx,render.ts,settings.tsx}",
         // What the package's scripts and the docs run: dev, inspect, perf, drive, snap and icons.
         "scripts/*.ts",
-        ".storybook/{main,preview,vitest.config}.ts",
+        ".storybook/{main,preview,vitest.config,collect-garbage}.ts",
         "src/**/*.stories.tsx",
         "src/**/*.test.ts",
         ".storybook/*.test.ts",
