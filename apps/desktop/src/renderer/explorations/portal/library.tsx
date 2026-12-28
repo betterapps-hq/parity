@@ -57,7 +57,7 @@ const previews = new Map(
       </span>
     ),
     Input: (
-      <span className="flex w-32 items-center rounded-md border border-black/15 bg-white px-2 py-1.5 text-[10px] text-black/40">
+      <span className="flex w-32 items-center rounded-md border border-black/15 bg-white px-2 py-1.5 text-[10px] text-black/60">
         name@kestrel.dev
       </span>
     ),
@@ -178,11 +178,11 @@ function ToggleDetail() {
         </span>
       </section>
       <section className="flex flex-col gap-2 border-b px-5 py-4">
-        <h3 className="text-xs font-medium text-muted-foreground">What 2.4 changed</h3>
+        <h2 className="text-xs font-medium text-muted-foreground">What 2.4 changed</h2>
         <span className="text-sm">A small size, and the thumb now slides instead of jumping.</span>
       </section>
       <section className="flex flex-col gap-1 border-b px-5 py-4">
-        <h3 className="pb-1 text-xs font-medium text-muted-foreground">Used in</h3>
+        <h2 className="pb-1 text-xs font-medium text-muted-foreground">Used in</h2>
         {toggleUses.map((use) => {
           const shown = portalProject(use.project)
           const old = use.version !== "2.4"

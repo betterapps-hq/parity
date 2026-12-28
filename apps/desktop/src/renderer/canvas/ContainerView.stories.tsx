@@ -173,7 +173,7 @@ export const MissingComponents: Story = onCanvas(["Gallery"], () => {
       children: [
         { id: "story-gallery-title", type: "text", tag: "h1", text: "Gallery" },
         { id: "story-gallery-carousel", type: "component", component: "Carousel", props: { items: 6 } },
-        { id: "story-gallery-picker", type: "component", component: "nova/DateRangePicker" },
+        { id: "story-gallery-picker", type: "component", component: "shadcn/DateRangePicker" },
         { id: "story-gallery-button", type: "component", component: "Button", props: { children: "Load more" } }
       ]
     }

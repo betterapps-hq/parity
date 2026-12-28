@@ -5,7 +5,7 @@ export function PhotoCredit({ credit, className = "" }: { credit: ImageCredit; c
   return (
     <p className={`text-xs text-muted-foreground ${className}`}>
       Photo by{" "}
-      <a href={credit.url} target="_blank" rel="noreferrer" className="text-foreground hover:underline">
+      <a href={credit.url} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-2">
         {credit.name}
       </a>
       {credit.source ? ` on ${credit.source}` : ""}

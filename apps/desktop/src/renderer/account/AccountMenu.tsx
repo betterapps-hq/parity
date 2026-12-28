@@ -170,7 +170,7 @@ function AccountRow({
 
   const who = (
     <>
-      <span className={ended ? "opacity-50" : ""}>
+      <span data-faded={ended || undefined} className="data-faded:opacity-50">
         <PersonAvatar person={account} size={32} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">

@@ -179,6 +179,7 @@ export function Processes() {
         }
       />
       <PopoverContent
+        aria-label="Processes"
         side="top"
         align="end"
         sideOffset={6}
@@ -694,7 +695,7 @@ function Domain({ domain, url }: { domain: string; url: string | undefined }) {
           {parsed.port ? `:${parsed.port}` : ""}
         </span>
       </span>
-      {port && <span className="ml-1.5 shrink-0 text-muted-foreground/60">:{port}</span>}
+      {port && <span className="ml-1.5 shrink-0 text-muted-foreground">:{port}</span>}
     </>
   )
 }

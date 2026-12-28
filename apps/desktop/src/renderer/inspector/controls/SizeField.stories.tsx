@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { LayerPreview, type Measured, SizeSection } from "./controls.tsx"
 import type { Draft } from "./data.ts"
-import type { TokensShown } from "./field-parts.tsx"
-import { Playground, useDraft } from "./playground.tsx"
+import { ProjectData, type TokensShown } from "./field-parts.tsx"
+import { Playground, useDraft, useStandInProject } from "./playground.tsx"
 import { sizeRowWrites } from "./writes.ts"
 
 /**
@@ -49,19 +49,25 @@ export const Token: Story = { render: () => <Size start={{ width: { token: "cont
  * Three ways Sizing could hold the tokens, to compare: all listed under the words, as now; folded under a Tokens row
  * that opens them, with the nearest still shown; and listed with a search above them, as Font's list searches.
  */
-export const SizingMenuOptions: Story = {
-  render: () => (
-    <div className="flex flex-wrap items-start gap-6 bg-background p-6 text-foreground">
-      {(
-        [
-          ["listed", "Listed"],
-          ["folded", "Folded"],
-          ["searched", "Searched"]
-        ] as const
-      ).map(([shown, name]) => (
-        <SizingOption key={shown} name={name} shown={shown} />
-      ))}
-    </div>
+export const SizingMenuOptions: Story = { render: () => <SizingOptions /> }
+
+function SizingOptions() {
+  const project = useStandInProject()
+
+  return (
+    <ProjectData value={project}>
+      <div className="flex flex-wrap items-start gap-6 bg-background p-6 text-foreground">
+        {(
+          [
+            ["listed", "Listed"],
+            ["folded", "Folded"],
+            ["searched", "Searched"]
+          ] as const
+        ).map(([shown, name]) => (
+          <SizingOption key={shown} name={name} shown={shown} />
+        ))}
+      </div>
+    </ProjectData>
   )
 }
 

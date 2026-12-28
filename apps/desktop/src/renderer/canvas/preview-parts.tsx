@@ -251,6 +251,7 @@ export function SettingsMenu({
         }
       />
       <PopoverContent
+        aria-label="Preview settings"
         side="top"
         align="start"
         className="w-56 gap-0 p-3"

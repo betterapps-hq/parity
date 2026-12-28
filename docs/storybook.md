@@ -124,7 +124,7 @@ none of the MCP tools in [packages/cli](../packages/cli) touch Storybook.
 ### Parity's own Storybook
 
 [apps/desktop/.storybook](../apps/desktop/.storybook) is a separate development tool for Parity's own interface, on port
-6007, with about 60 story files. It isn't part of the product:
+6007, with about 200 story files. It isn't part of the product:
 
 - Its stories use `storybook/test` for play functions, and a stand-in Storybook extension whose Open in Storybook
   returns a fixed URL.
@@ -132,6 +132,14 @@ none of the MCP tools in [packages/cli](../packages/cli) touch Storybook.
   opens its own designs file, `.storybook/example.par`, in place of the example's: only the fourteen designs stories
   use, so stories stay quick while the example grows as a stress test.
 - Which Storybook it runs on decides nothing about which Storybook versions projects can use.
+- Every story is a test: it renders in headless Chromium, its play function passes, and axe finds no accessibility
+  problem. CI's Story tests jobs share them on Ubuntu, and `CI passes` waits for them. The elements a rule leaves out,
+  each with why, are in [a11y-rules.ts](../apps/desktop/.storybook/a11y-rules.ts). To run them locally, install the
+  browser once with `pnpm --filter @parity-app/desktop exec playwright install --only-shell chromium`, then:
+
+  ```sh
+  pnpm --filter @parity-app/desktop exec vp test run --config .storybook/vitest.config.ts
+  ```
 
 The example project, `examples/shadcn-vite`, runs Storybook 10 on port 6006 with the docs add-on and `autodocs`, so its
 components open on their docs page.

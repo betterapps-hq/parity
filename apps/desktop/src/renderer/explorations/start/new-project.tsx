@@ -311,7 +311,7 @@ function TemplateTile({ template, onPick }: { template: Template; onPick: (templ
 /** The designs a template opens with, drawn as the canvas will show them. */
 function PreviewStage({ template, index }: { template: Template; index: number }) {
   const design = template.designs[index]
-  const label = "absolute -top-5 left-0 text-[11px] font-medium whitespace-nowrap text-white/45"
+  const label = "absolute -top-5 left-0 text-[11px] font-medium whitespace-nowrap text-white/50"
   const shadow = "shadow-[0_24px_60px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/10"
 
   return (
@@ -881,7 +881,7 @@ function RepositoryRow({ repo, source, account }: { repo: Repository; source: "g
   return (
     <li className={`flex items-center gap-4 rounded-lg px-3 py-3 ${usable ? "hover:bg-muted/40" : ""}`}>
       <FolderGit2 className={`size-5 shrink-0 ${usable ? "text-muted-foreground" : "text-muted-foreground/40"}`} />
-      <span className={`flex min-w-0 flex-1 flex-col gap-0.5 ${usable ? "" : "opacity-50"}`}>
+      <span data-faded={!usable || undefined} className="flex min-w-0 flex-1 flex-col gap-0.5 data-faded:opacity-50">
         <span className="flex items-center gap-2 text-sm font-medium">
           {repo.name}
           {repo.inParity && (

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 import { numberValue } from "../../chrome/prop-values.ts"
+import { untilVisible } from "../../stories/fixtures.tsx"
 import { evaluateLength, ExpressionField, expressionWrites, fillTokens } from "./expression.tsx"
 import { Changed as MarkChanged } from "./field-parts.tsx"
 import { Field } from "./field-row.tsx"
@@ -150,7 +151,7 @@ export const JustEquals: Story = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
     await userEvent.type(canvas.getByRole("textbox", { name: "Width" }), "=")
-    await expect(await canvas.findByRole("option", { name: /calc\(\)/ })).toBeVisible()
+    await untilVisible(canvas.findByRole("option", { name: /calc\(\)/ }))
     // A length can't be a color, so color-mix() isn't offered.
     await expect(canvas.queryByRole("option", { name: /color-mix\(\)/ })).toBeNull()
     await step("Backspace takes the = away", async () => {

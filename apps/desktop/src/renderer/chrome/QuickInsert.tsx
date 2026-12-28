@@ -435,9 +435,7 @@ function InsertList({ session }: { session: ProjectSession }) {
           className="no-scrollbar mt-1 overflow-x-hidden overflow-y-auto overscroll-contain px-1 pb-1 outline-none"
           style={{ maxHeight: listHeight }}
         >
-          {choices.length === 0 ? (
-            <p className="py-6 text-center text-sm">Nothing matches.</p>
-          ) : (
+          {choices.length > 0 && (
             <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
               {virtualizer.getVirtualItems().map((virtual) => {
                 const line = lines[virtual.index]!
@@ -513,6 +511,8 @@ function InsertList({ session }: { session: ProjectSession }) {
             </div>
           )}
         </div>
+        {/* Beside the list rather than in it, since a list box holds only its options. */}
+        {choices.length === 0 && <p className="py-6 text-center text-sm">Nothing matches.</p>}
       </div>
       {component && <PickerCard session={session} component={component} uses={uses.get(component) ?? 0} />}
     </div>

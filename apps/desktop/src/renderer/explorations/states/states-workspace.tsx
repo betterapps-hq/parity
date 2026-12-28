@@ -611,7 +611,7 @@ function LayerHeader({ name, kind }: { name: string; kind: string }) {
         <Icon className="size-4" aria-hidden />
       </span>
       <span className="flex flex-col">
-        <span className="text-sm font-semibold">{name}</span>
+        <h2 className="text-sm font-semibold">{name}</h2>
         <span className="text-xs" style={{ color: kindColors.component }}>
           {kind}
         </span>

@@ -27,6 +27,7 @@ export function RecentsPage() {
             </Button>
           </div>
         </PortalHeader>
+        <h2 className="sr-only">Projects</h2>
         <div className="grid grid-cols-4 gap-x-5 gap-y-8">
           {orgProjects.map((shown) => (
             <ProjectCard key={shown.id} project={shown} />

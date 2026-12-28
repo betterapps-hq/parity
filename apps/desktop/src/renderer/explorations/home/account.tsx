@@ -268,7 +268,7 @@ export function AccountMenu({
 
                   const who = (
                     <>
-                      <span className={each.ended ? "opacity-50" : ""}>
+                      <span data-faded={each.ended || undefined} className="data-faded:opacity-50">
                         <PersonAvatar person={each.person} size={32} />
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col">
@@ -798,7 +798,7 @@ export function PeopleDialog({
           // The list loads as it scrolls, so each row says where it sits among everyone who matches.
           <li key={member.email} aria-setsize={matches.length} aria-posinset={index + 1}>
             <Item size="sm" className="px-0">
-              <ItemMedia className={gone ? "opacity-50" : ""}>
+              <ItemMedia data-faded={gone || undefined} className="data-faded:opacity-50">
                 <PersonAvatar person={member} size={32} />
               </ItemMedia>
               <ItemContent className="min-w-0 gap-0">
@@ -951,7 +951,10 @@ function InvitationRow({
   return (
     <li>
       <Item size="sm" className="px-0">
-        <ItemMedia className={`size-8 rounded-full bg-muted text-muted-foreground ${revoked ? "opacity-50" : ""}`}>
+        <ItemMedia
+          data-faded={revoked || undefined}
+          className="size-8 rounded-full bg-muted text-muted-foreground data-faded:opacity-50"
+        >
           <Mail className="size-4" />
         </ItemMedia>
         <ItemContent className="min-w-0 gap-0">

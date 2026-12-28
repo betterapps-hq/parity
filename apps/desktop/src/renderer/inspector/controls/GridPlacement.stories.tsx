@@ -5,10 +5,10 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import { gridPlacementComparisons, gridPlacementPoints } from "./comparisons.tsx"
 import { LayerPreview, type Measured } from "./controls.tsx"
 import type { Draft } from "./data.ts"
-import { useTokenSets } from "./field-parts.tsx"
 import { GridCellSection } from "./grid-cell.tsx"
 import { demoGrid } from "./layout-controls.tsx"
 import { Playground, useDraft } from "./playground.tsx"
+import { standInTokenSets } from "./stand-in-tokens.ts"
 import { placementWrites } from "./writes.ts"
 
 /**
@@ -45,7 +45,6 @@ function Placement({ start }: { start: Draft }) {
     ...start
   })
 
-  const spacing = useTokenSets().spacing
   const [selected, setSelected] = useState(true)
   const [measured, setMeasured] = useState<Measured>()
 
@@ -58,7 +57,7 @@ function Placement({ start }: { start: Draft }) {
         <LayerPreview draft={draft} childSelected={selected} onSelectChild={setSelected} onMeasureChild={setMeasured} />
       }
     >
-      <GridCellSection draft={draft} set={set} grid={demoGrid(draft, spacing)} measured={measured} />
+      <GridCellSection draft={draft} set={set} grid={demoGrid(draft, standInTokenSets.spacing)} measured={measured} />
     </Playground>
   )
 }

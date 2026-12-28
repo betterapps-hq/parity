@@ -64,11 +64,7 @@ function Step({ label, state }: { label: string; state: "done" | "active" | "pen
   }
 
   return (
-    <li
-      className={`flex items-center gap-2.5 ${state === "active" ? "text-foreground" : "text-muted-foreground"} ${
-        state === "pending" ? "opacity-60" : ""
-      }`}
-    >
+    <li className={`flex items-center gap-2.5 ${state === "active" ? "text-foreground" : "text-muted-foreground"}`}>
       <Icon
         className={`shrink-0 ${state === "pending" ? "mx-0.5 size-3" : "size-4"} ${state === "active" ? "animate-spin" : ""}`}
       />

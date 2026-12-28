@@ -130,7 +130,7 @@ export const WithoutReport: Story = { args: { reportable: false } }
 export const TryAgain: Story = {
   play: async ({ canvasElement }) => {
     const page = within(canvasElement)
-    await expect(await page.findByRole("alert")).toHaveTextContent("Design stopped working")
+    await expect(await page.findByText("Design stopped working")).toBeVisible()
     await userEvent.click(page.getByRole("button", { name: "Try again" }))
     await expect(page.queryByText("Design stopped working")).toBeNull()
   }

@@ -10,6 +10,7 @@ import {
 import { CircleAlert, RotateCcw, RotateCw, TriangleAlert, X } from "lucide-react"
 import { Component, type CSSProperties, type ReactNode, type Ref, useRef } from "react"
 import parityIcon from "../../../../../brand/parity-icon.svg?url"
+import { resetWithWindow } from "../store.ts"
 import { CopyButton } from "./Copy.tsx"
 import { ErrorPage } from "./ErrorPage.tsx"
 import { IconButton } from "./IconButton.tsx"
@@ -71,6 +72,9 @@ export function setBoundaryReporter(report: Reporter | undefined): void {
 
 /** Boundaries tripped by a test or a story, by name, with how many more times each throws (PAR-667). */
 const tripped = new Map<string, number>()
+
+// A story that ends before its part draws leaves its trip behind, which would break the next one's window too.
+resetWithWindow(() => tripped.clear())
 
 /**
  * Makes the named boundary's part throw as it next draws, `times` times in a row, so tests and stories can show a

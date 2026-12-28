@@ -805,6 +805,7 @@ function TokenPopover({
       {/* The row opens its detail by resting on it or by a key; a click copies the token instead. */}
       <PopoverTrigger render={children} onClick={(event) => event.preventBaseUIHandler()} />
       <PopoverContent
+        aria-label={entry.token.name}
         className="w-80 p-0"
         align="start"
         side="right"

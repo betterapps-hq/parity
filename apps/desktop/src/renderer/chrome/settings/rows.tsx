@@ -456,7 +456,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
 
     return match ? (
       <Fragment key={index}>
-        <mark className="rounded-sm bg-primary/20 text-inherit">{part.slice(0, match.length)}</mark>
+        <mark className="rounded-sm bg-primary/20 text-foreground">{part.slice(0, match.length)}</mark>
         {part.slice(match.length)}
       </Fragment>
     ) : (

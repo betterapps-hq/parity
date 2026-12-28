@@ -23,7 +23,7 @@ export function Board({
     <div className={`relative flex w-fit flex-col gap-2 ${className}`}>
       <span className="text-xs font-medium text-white/60">
         {name}
-        {frame && <span className="text-white/35"> {frame}</span>}
+        {frame && <span className="text-white/50"> {frame}</span>}
       </span>
       <div className="relative w-fit rounded-sm shadow-[0_20px_60px_rgb(0_0_0/0.5)]">{children}</div>
     </div>
@@ -65,7 +65,7 @@ export function PricingDesign({ mark = plain }: { mark?: Marker }) {
           )}
           {mark(
             "nav",
-            <nav className="flex gap-5 text-sm text-neutral-500">
+            <nav className="flex gap-5 text-sm text-neutral-600">
               <span>Product</span>
               <span>Docs</span>
               <span className="text-neutral-900">Pricing</span>
@@ -83,11 +83,11 @@ export function PricingDesign({ mark = plain }: { mark?: Marker }) {
           {mark(
             "toggle",
             <div className="flex rounded-full bg-neutral-100 p-1 text-sm">
-              {mark("monthly", <span className="block rounded-full px-4 py-1.5 text-neutral-500">Monthly</span>)}
+              {mark("monthly", <span className="block rounded-full px-4 py-1.5 text-neutral-600">Monthly</span>)}
               {mark(
                 "annual",
                 <span className="block rounded-full bg-white px-4 py-1.5 font-medium shadow-sm">
-                  Annual <span className="text-emerald-600">-20%</span>
+                  Annual <span className="text-emerald-700">-20%</span>
                 </span>
               )}
             </div>
@@ -103,12 +103,12 @@ export function PricingDesign({ mark = plain }: { mark?: Marker }) {
                     {mark(`plan-${plan.id}-name`, <h2 className="text-base font-semibold">{plan.name}</h2>)}
                     <div className="flex items-baseline gap-1">
                       <span className="text-3xl font-semibold tracking-tight">{plan.price}</span>
-                      <span className="text-xs text-neutral-500">{plan.note}</span>
+                      <span className="text-xs text-neutral-600">{plan.note}</span>
                     </div>
                     <ul className="flex flex-col gap-1.5 text-sm text-neutral-600">
                       {["Unlimited designs", plan.id === "starter" ? "One project" : "Every project"].map((feature) => (
                         <li key={feature} className="flex items-center gap-2">
-                          <Check className="size-3.5 text-emerald-600" />
+                          <Check className="size-3.5 text-emerald-700" />
                           {feature}
                         </li>
                       ))}
@@ -130,7 +130,7 @@ export function PricingDesign({ mark = plain }: { mark?: Marker }) {
       )}
       {mark(
         "footer",
-        <footer className="flex justify-between border-t border-neutral-200 px-8 py-4 text-xs text-neutral-500">
+        <footer className="flex justify-between border-t border-neutral-200 px-8 py-4 text-xs text-neutral-600">
           <span>© 2026 Buildkit</span>
           <span>Prices in US dollars</span>
         </footer>
@@ -149,11 +149,11 @@ export function InviteDialogDesign({ mark = plain }: { mark?: Marker }) {
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
               {mark("title", <h2 className="text-lg font-semibold">Invite teammates</h2>)}
-              <p className="text-sm text-neutral-500">They&apos;ll join Buildkit and see its projects.</p>
+              <p className="text-sm text-neutral-600">They&apos;ll join Buildkit and see its projects.</p>
             </div>
             {mark(
               "close",
-              <span className="grid size-8 place-items-center rounded-md text-neutral-500">
+              <span className="grid size-8 place-items-center rounded-md text-neutral-600">
                 <X className="size-4" />
               </span>
             )}

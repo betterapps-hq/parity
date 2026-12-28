@@ -394,7 +394,7 @@ export const RemoveUnused: Story = {
   play: async ({ canvasElement }) => {
     ;(await tile(canvasElement, "team.jpg")).focus()
     await userEvent.keyboard("{Delete}")
-    await within(document.body).findByText("Changed public/images/team.jpg")
+    await within(document.body).findByText("Changed a project file")
     await waitFor(() => expect(within(canvasElement).queryByRole("button", { name: "team.jpg" })).toBeNull())
     await expect(requests.some((request) => request.method === "images.remove")).toBe(true)
   }

@@ -14,11 +14,11 @@ import { deliverable } from "./boards.ts"
 import { designOf, handoff, portalProject } from "./data.ts"
 import { HandoffPill, Pills, PortalWindow, PullRequestLink } from "./parts.tsx"
 
-const selection = "oklch(0.64 0.19 255)"
+const selection = "oklch(0.56 0.19 255)"
 const added = "oklch(0.72 0.16 290)"
 
 /** Measurements, in Dev Mode's red. */
-const measure = "oklch(0.68 0.21 25)"
+const measure = "oklch(0.57 0.21 25)"
 
 /** The render's own size: level tiles sit at points on a 1280 by 800 map. */
 const map = { width: 1280, height: 800 }
@@ -138,7 +138,7 @@ export function InspectPage() {
           </div>
         </header>
         <div className="flex min-h-0 flex-1">
-          <aside className="flex w-60 shrink-0 flex-col gap-1 border-r bg-background p-3">
+          <aside aria-label="Page and layers" className="flex w-60 shrink-0 flex-col gap-1 border-r bg-background p-3">
             <div className="mb-3 flex flex-col gap-2 rounded-lg bg-muted/40 p-3 text-xs">
               <span className="font-medium">What v{board.version} asks for</span>
               <span className="text-muted-foreground">{board.asks}</span>
@@ -193,7 +193,7 @@ export function InspectPage() {
             </div>
             <div className="relative mx-auto mt-5 w-[86%] max-w-[760px]">
               <span className="text-xs font-medium text-white/60">
-                {design.name} <span className="text-white/40">Open, on a phone held sideways</span>
+                {design.name} <span className="text-white/50">Open, on a phone held sideways</span>
               </span>
               <div className="relative mt-2 rounded-[5px] shadow-[0_16px_40px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/[0.06]">
                 <div className="overflow-hidden rounded-[5px]">
@@ -257,7 +257,10 @@ export function InspectPage() {
               </p>
             </div>
           </div>
-          <aside className="flex w-[22rem] shrink-0 flex-col overflow-y-auto border-l bg-background">
+          <aside
+            aria-label="Selected layer"
+            className="flex w-[22rem] shrink-0 flex-col overflow-y-auto border-l bg-background"
+          >
             <Section title="Component" action={<CopyButton label="Copy the file path" />}>
               <span className="flex items-center gap-2">
                 <span className="font-mono text-sm font-medium">{part.name}</span>

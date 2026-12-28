@@ -91,7 +91,7 @@ function Terminal({ look, compact }: { look: Look; compact?: boolean }) {
         {[0, 1, 2].map((light) => (
           <span key={light} className="size-3 rounded-full bg-white/15" />
         ))}
-        <span className="ml-3 text-[12px] text-white/40">{command}</span>
+        <span className="ml-3 text-[12px] text-white/50">{command}</span>
       </div>
       <div className={`flex flex-col gap-1.5 p-5 font-mono ${compact ? "text-[12px]" : "text-[14px]"}`}>
         <span>
@@ -99,7 +99,7 @@ function Terminal({ look, compact }: { look: Look; compact?: boolean }) {
         </span>
         {terminalLines.slice(0, compact ? 3 : 5).map(([label, value]) => (
           <span key={label} className="flex gap-3 pl-4">
-            <span className={`${compact ? "w-[72px]" : "w-[96px]"} shrink-0 text-white/40`}>{label}</span>
+            <span className={`${compact ? "w-[72px]" : "w-[96px]"} shrink-0 text-white/50`}>{label}</span>
             {value}
           </span>
         ))}

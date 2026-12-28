@@ -93,7 +93,7 @@ export function AppChips({
         // As far below the box as a select's list sits below its button (the kit's combobox would leave 6px).
         <ComboboxContent anchor={anchor} sideOffset={4} className="text-xs">
           <ComboboxEmpty className="text-xs">{empty}</ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label="Suggestions">
             {(group: { value: string; items: string[] }) => (
               <ComboboxGroup key={group.value} items={group.items}>
                 <ComboboxLabel>{group.value}</ComboboxLabel>

@@ -333,7 +333,7 @@ function LayerRow({
             label={designStates(container).length === 1 ? "1 state" : `${designStates(container).length} states`}
             wait
           >
-            <span className="text-xs tabular-nums opacity-70">{designStates(container).length}</span>
+            <span className="text-xs tabular-nums">{designStates(container).length}</span>
           </Hint>
         )}
       </span>

@@ -12,7 +12,7 @@ export function PricingDesign() {
             key={name}
             className={`flex flex-col gap-1 rounded-lg border p-2 ${index === 1 ? "border-neutral-900" : "border-neutral-200"}`}
           >
-            <span className="text-[10px] text-neutral-500">{name}</span>
+            <span className="text-[10px] text-neutral-600">{name}</span>
             <span className="text-base font-semibold">{price}</span>
             <span
               className={`mt-1 rounded-md py-1 text-center text-[9px] font-medium ${index === 1 ? "bg-neutral-900 text-white" : "border border-neutral-200"}`}

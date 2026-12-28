@@ -400,7 +400,8 @@ function InsetBox({
     >
       <fieldset
         aria-label="Insets"
-        className={`relative m-0 grid min-w-0 p-0 grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] grid-rows-[2.5rem_2rem_2.5rem] overflow-hidden rounded-md border border-dashed border-muted-foreground/40 bg-muted/30 ${stopped ? "opacity-50" : ""}`}
+        data-faded={Boolean(stopped) || undefined}
+        className="relative m-0 grid min-w-0 p-0 grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] grid-rows-[2.5rem_2rem_2.5rem] overflow-hidden rounded-md border border-dashed border-muted-foreground/40 bg-muted/30 data-faded:opacity-50"
       >
         {band(0)}
         {band(3)}
@@ -535,7 +536,7 @@ export function PositionPreview({ position, layerOrder }: { position: Position; 
       >
         {/* A sibling in the flow, which Plans covers or goes behind by its layer order. */}
         <div
-          className="absolute top-12 left-28 grid h-16 w-40 place-items-center rounded-md bg-neutral-200 text-xs text-neutral-500"
+          className="absolute top-12 left-28 grid h-16 w-40 place-items-center rounded-md bg-neutral-200 text-xs text-neutral-600"
           style={{ zIndex: 1 }}
         >
           Hero

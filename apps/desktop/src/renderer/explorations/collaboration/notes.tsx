@@ -39,9 +39,9 @@ export function StickyNote({
     >
       <p className="text-[15px] leading-snug font-medium whitespace-pre-wrap">{children}</p>
       {author && (
-        <span className="flex items-center gap-1.5 text-[11px] font-medium opacity-75">
+        <span className="flex items-center gap-1.5 text-[11px] font-medium">
           <Avatar person={author} size={16} />
-          {author === me ? "You" : author.name}
+          <span className="opacity-75">{author === me ? "You" : author.name}</span>
         </span>
       )}
     </div>
@@ -175,7 +175,11 @@ export function StatusPill({ status }: { status: ReviewStatus }) {
 /** A reviewer, with whether they've approved. */
 export function Reviewer({ person, approved }: { person: Person; approved?: boolean }) {
   return (
-    <span className="relative" title={`${person === me ? "You" : person.name}${approved ? ", approved" : ", waiting"}`}>
+    <span
+      data-faded={!approved || undefined}
+      className="relative"
+      title={`${person === me ? "You" : person.name}${approved ? ", approved" : ", waiting"}`}
+    >
       <Avatar person={person} size={22} className={approved ? "" : "opacity-60"} />
       <span
         className={`absolute -right-1 -bottom-1 grid size-3.5 place-items-center rounded-full ring-2 ring-[#0c0c0f] ${approved ? "bg-emerald-500 text-white" : "bg-neutral-600 text-white"}`}

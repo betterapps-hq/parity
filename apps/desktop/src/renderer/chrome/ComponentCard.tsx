@@ -427,6 +427,7 @@ export function ComponentPopover({
       {/* The row opens its card by resting on it or by a key; a click does what the row does instead. */}
       <PopoverTrigger render={children} onClick={(event) => event.preventBaseUIHandler()} />
       <PopoverContent
+        aria-label={props.name}
         className="w-80 p-0"
         align="start"
         side="right"

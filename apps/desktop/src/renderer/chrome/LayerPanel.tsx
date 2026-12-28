@@ -700,6 +700,7 @@ function ComponentStateSelector({
     >
       <span className="shrink-0 text-muted-foreground">Editing</span>
       <AppSelect
+        aria-label="State being edited"
         variant="panel"
         className="h-6 w-auto max-w-32 shrink-0 gap-1 border-none bg-transparent px-1 shadow-none dark:bg-transparent"
         items={states.map((candidate) => ({ value: candidate.id, label: candidate.name }))}

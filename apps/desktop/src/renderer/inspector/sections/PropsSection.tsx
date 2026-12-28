@@ -460,7 +460,7 @@ function AddProp({
           </Button>
         }
       />
-      <PopoverContent className="w-72 p-0" align="end">
+      <PopoverContent aria-label={attributes ? "Add an attribute" : "Add a prop"} className="w-72 p-0" align="end">
         <Command>
           <CommandInput
             placeholder={`Search ${noun}s`}

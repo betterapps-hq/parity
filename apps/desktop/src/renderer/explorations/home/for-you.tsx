@@ -172,7 +172,7 @@ export function ForYou({
                 }
                 className="text-left hover:bg-muted"
               >
-                <ItemMedia className="opacity-50">
+                <ItemMedia data-faded className="opacity-50">
                   <PersonAvatar person={person} size={28} />
                 </ItemMedia>
                 <ItemContent className="min-w-0 gap-0.5">

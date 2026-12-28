@@ -69,10 +69,9 @@ function NeedsYouRow({ item }: { item: PortalEvent }) {
         )}
       </span>
       <span className="w-16 shrink-0 text-right text-xs text-muted-foreground">{item.when}</span>
-      <span
-        className={`size-2 shrink-0 rounded-full ${item.unread ? "bg-[oklch(0.65_0.18_250)]" : ""}`}
-        aria-label={item.unread ? "Unread" : undefined}
-      />
+      <span className={`size-2 shrink-0 rounded-full ${item.unread ? "bg-[oklch(0.65_0.18_250)]" : ""}`}>
+        {item.unread && <span className="sr-only">Unread</span>}
+      </span>
     </div>
   )
 }
@@ -105,7 +104,9 @@ function RequestsRow() {
         </Button>
       </span>
       <span className="w-16 shrink-0 text-right text-xs text-muted-foreground">{newest.when}</span>
-      <span className="size-2 shrink-0 rounded-full bg-[oklch(0.65_0.18_250)]" aria-label="Unread" />
+      <span className="size-2 shrink-0 rounded-full bg-[oklch(0.65_0.18_250)]">
+        <span className="sr-only">Unread</span>
+      </span>
     </div>
   )
 }

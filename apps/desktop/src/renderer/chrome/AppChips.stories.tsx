@@ -3,6 +3,7 @@ import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 import { Changed as MarkChanged } from "../inspector/controls/field-parts.tsx"
 import { Field, FieldGrid } from "../inspector/controls/field-row.tsx"
+import { untilVisible } from "../stories/fixtures.tsx"
 import { AppChip, AppChips, type AppChipsGroup, AppChipsInput } from "./AppChips.tsx"
 import { chipRemove, slowly } from "./inspector-stories.tsx"
 
@@ -55,7 +56,7 @@ function Chips({ start, withOptions = false }: { start: string[]; withOptions?: 
                 <span className="truncate">{labelOf(each)}</span>
               </AppChip>
             ))}
-            <AppChipsInput placeholder={value.length === 0 ? "Add tags" : undefined} />
+            <AppChipsInput aria-label="Tags" placeholder={value.length === 0 ? "Add tags" : undefined} />
           </AppChips>
         </Field>
       </FieldGrid>
@@ -106,7 +107,7 @@ export const Searching: Story = {
     const box = within(canvasElement)
     await userEvent.type(box.getByRole("combobox"), "me")
     const list = within(await within(document.body).findByRole("listbox", undefined, slowly))
-    await expect(list.getByRole("option", { name: "Medium" })).toBeVisible()
+    await untilVisible(list.getByRole("option", { name: "Medium" }))
     await expect(list.queryByRole("option", { name: "Red" })).toBeNull()
     await userEvent.click(list.getByRole("option", { name: "Medium" }))
     await expect(box.getByText("Medium")).toBeVisible()
@@ -118,7 +119,7 @@ export const NothingMatches: Story = {
   render: () => <Chips start={[]} withOptions />,
   play: async ({ canvasElement }) => {
     await userEvent.type(within(canvasElement).getByRole("combobox"), "purple")
-    await expect(await within(document.body).findByText("No matches", undefined, slowly)).toBeVisible()
+    await untilVisible(within(document.body).findByText("No matches", undefined, slowly))
   }
 }
 

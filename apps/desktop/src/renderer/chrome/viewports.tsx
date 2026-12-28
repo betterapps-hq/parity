@@ -197,7 +197,7 @@ export function ViewportPicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger render={trigger} />
-      <PopoverContent className="w-80 p-0" align="end">
+      <PopoverContent aria-label="Sizes and devices" className="w-80 p-0" align="end">
         <Command>
           <CommandInput placeholder="Search sizes and devices" className="h-8 text-xs" />
           <CommandList className="max-h-96">

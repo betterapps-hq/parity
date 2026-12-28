@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 import { inspecting } from "../chrome/inspector-stories.tsx"
 import { renderDesignSection, sectionStage } from "../chrome/layer-stories.tsx"
-import { design, example } from "../stories/fixtures.tsx"
+import { design, example, untilVisible } from "../stories/fixtures.tsx"
 import { BoardMenus } from "./BoardMenus.tsx"
 
 /** Opens the title's menu whose button starts with `name`, and returns the list it opens. */
@@ -35,7 +35,7 @@ export const ModesMenu: Story = {
     const menu = await openMenu(canvasElement, "Modes")
 
     await expect(menu.getAllByRole("switch", { name: /^Show / })).toHaveLength(4)
-    await expect(menu.getByRole("button", { name: "Edit modes" })).toBeVisible()
+    await untilVisible(menu.getByRole("button", { name: "Edit modes" }))
   }
 }
 

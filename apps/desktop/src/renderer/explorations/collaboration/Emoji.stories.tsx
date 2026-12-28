@@ -29,7 +29,7 @@ function PickerWithResult({ initialQuery }: { initialQuery?: string }) {
         <EmojiPicker initialQuery={initialQuery} onPick={(emoji) => setPicked([...picked, emoji])} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs text-white/45">Picked</span>
+        <span className="text-xs text-white/50">Picked</span>
         <output aria-label="Picked" className="min-h-8 text-2xl">
           {picked.join(" ")}
         </output>

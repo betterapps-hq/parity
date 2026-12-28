@@ -190,7 +190,7 @@ export function TokenRow({
             </button>
           }
         />
-        <PopoverContent className="w-80 p-0" align="start" side="right" sideOffset={12}>
+        <PopoverContent aria-label={token.name} className="w-80 p-0" align="start" side="right" sideOffset={12}>
           <TokenDetail token={original} values={values} onValues={setValues} />
         </PopoverContent>
       </Popover>
@@ -236,7 +236,7 @@ function TokenTileButton({ token: original, playing: forced }: { token: SampleTo
             </button>
           }
         />
-        <PopoverContent className="w-80 p-0" align="start" side="right" sideOffset={12}>
+        <PopoverContent aria-label={token.name} className="w-80 p-0" align="start" side="right" sideOffset={12}>
           <TokenDetail token={original} values={values} onValues={setValues} />
         </PopoverContent>
       </Popover>
@@ -557,13 +557,13 @@ export function TokenDetail({
           </Hint>
         )}
       </div>
-      <header className="flex flex-col gap-0.5 p-3">
+      <div className="flex flex-col gap-0.5 p-3">
         <div className="flex items-baseline gap-3">
           <h3 className="min-w-0 flex-1 truncate font-mono text-sm font-medium">{cssName(token)}</h3>
           {comesTo && <span className="shrink-0 font-mono text-sm text-muted-foreground tabular-nums">{comesTo}</span>}
         </div>
         {token.description && <p className="text-xs text-muted-foreground">{token.description}</p>}
-      </header>
+      </div>
       <form
         data-token-editing={editing || undefined}
         onSubmit={(event) => {
@@ -664,7 +664,7 @@ export function TokenDetail({
             </>
           )}
         </dl>
-        <footer className="flex min-h-11 items-center gap-2 border-t px-3 py-2">
+        <div className="flex min-h-11 items-center gap-2 border-t px-3 py-2">
           {editing ? (
             <>
               <p className="min-w-0 flex-1 text-[11px] text-muted-foreground">{saving}</p>
@@ -695,7 +695,7 @@ export function TokenDetail({
               <CopyMenu token={token} />
             </>
           )}
-        </footer>
+        </div>
       </form>
     </div>
   )
@@ -839,7 +839,7 @@ function DurationRace({ token, playing, width }: { token: SampleToken; playing: 
       {scale.map((other) => (
         <div
           key={other.name}
-          className={`flex items-center gap-2 ${other === token ? "text-foreground" : "text-muted-foreground/60"}`}
+          className={`flex items-center gap-2 ${other === token ? "text-foreground" : "text-muted-foreground"}`}
         >
           <span className="w-10 shrink-0 text-right text-[10px] tabular-nums">{other.values.default}</span>
           <DurationArt value={drawn(other)} width={width - 80} height={12} playing={playing} period={period} />
@@ -995,7 +995,7 @@ export function TokenPicker({
           </Button>
         }
       />
-      <PopoverContent className="w-72 p-0" align="start" side="left" sideOffset={8}>
+      <PopoverContent aria-label={`${label} tokens`} className="w-72 p-0" align="start" side="left" sideOffset={8}>
         <Command value={active} onValueChange={setActive}>
           <CommandInput placeholder={`Search ${label.toLowerCase()} tokens`} className="h-8 text-xs" />
           <CommandList className="max-h-64">

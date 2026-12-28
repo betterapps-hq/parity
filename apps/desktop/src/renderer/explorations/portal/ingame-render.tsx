@@ -17,7 +17,7 @@ function Hearts() {
       {[0, 1, 2].map((heart) => (
         <Heart
           key={heart}
-          className={`size-8 ${heart < 2 ? "fill-[oklch(0.68_0.22_25)] text-[oklch(0.68_0.22_25)]" : "text-white/40"}`}
+          className={`size-8 ${heart < 2 ? "fill-[oklch(0.68_0.22_25)] text-[oklch(0.68_0.22_25)]" : "text-white/50"}`}
         />
       ))}
     </span>

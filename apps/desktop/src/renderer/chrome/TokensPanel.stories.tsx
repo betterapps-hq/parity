@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fireEvent, spyOn, userEvent, waitFor, within } from "storybook/test"
-import { example, openProject, ProjectStage } from "../stories/fixtures.tsx"
+import { example, openProject, ProjectStage, untilVisible } from "../stories/fixtures.tsx"
 import { service } from "../stories/host.ts"
 import { setLayout } from "./layout.ts"
 import { LeftPanel } from "./LeftPanel.tsx"
@@ -487,7 +487,7 @@ export const ReferenceToAnotherToken: Story = {
     const dialog = await edit(canvasElement, "primary")
     // Each field is named for the token and its theme (PAR-1291).
     await expect(within(dialog).getByRole("textbox", { name: "primary in Light" })).toHaveFocus()
-    await expect(within(dialog).getByRole("textbox", { name: "primary in Dark" })).toBeVisible()
+    await untilVisible(within(dialog).getByRole("textbox", { name: "primary in Dark" }))
     await retype(dialog, "default", "var(--chart-1)")
     await userEvent.click(within(dialog).getByRole("button", { name: "Apply" }))
     await within(dialog).findByText("Applied. Saving writes it to src/index.css.")

@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { AppWindow } from "../App.tsx"
-import { clearNotifications, frameDesigns, holdToast, openProject, sessionAt } from "../stories/fixtures.tsx"
+import {
+  clearNotifications,
+  frameDesigns,
+  holdToast,
+  openProject,
+  sessionAt,
+  untilVisible
+} from "../stories/fixtures.tsx"
 import { roots, service } from "../stories/host.ts"
 import { workspace } from "../workspace.ts"
 import { renameDesign, Window } from "./chrome-fixtures.tsx"
@@ -45,7 +52,7 @@ export const ClosingTheProject: Story = {
     await frameDesigns("Pricing (annual)", "Dashboard")
     await closeExample()
     const dialog = within(body().getByRole("dialog", { name: "Save changes?" }))
-    await expect(dialog.getByText("Changes to shadcn-vite will be lost if you don't save them.")).toBeVisible()
+    await untilVisible(dialog.getByText("Changes to shadcn-vite will be lost if you don't save them."))
     await expect(dialog.queryByRole("button", { name: "Cancel" })).toBeNull()
   }
 }

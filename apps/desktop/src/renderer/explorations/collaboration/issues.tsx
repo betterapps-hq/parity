@@ -285,6 +285,7 @@ export function IssueDialog({
               <div className="flex flex-col gap-1.5">
                 <Label className="text-xs text-muted-foreground">{placeLabel(tracker.id)}</Label>
                 <AppSelect
+                  aria-label={placeLabel(tracker.id)}
                   variant="dialog"
                   className="w-full"
                   items={tracker.places.map((option) => ({ value: option, label: option }))}

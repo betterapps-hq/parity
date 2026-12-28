@@ -213,7 +213,7 @@ export const ComponentCardOpen: Story = {
     await showKit(canvasElement)
     await userEvent.hover(await kitButton(canvasElement))
     const card = await within(document.body).findByRole("dialog")
-    await expect(within(card).getByText("@buildkitgg/shadcn-baseui-nova")).toBeInTheDocument()
+    await expect(within(card).getByText("@buildkitgg/shadcn")).toBeInTheDocument()
 
     for (const name of ["Insert", "Open file", "variant outline"]) {
       await expect(within(card).getByRole("button", { name })).toBeInTheDocument()
@@ -233,11 +233,13 @@ export const ComponentCardFromKeyboard: Story = {
   play: async ({ canvasElement }) => {
     await showKit(canvasElement)
     const row = await kitButton(canvasElement)
+    // The card has its variants once the component has a picture, and focus goes to what it has as it opens.
+    await waitFor(() => expect(row.querySelector("img")).not.toBeNull())
     row.focus()
     await userEvent.keyboard("{ArrowRight}")
     const card = await within(document.body).findByRole("dialog")
-    await waitFor(() => expect(card.contains(document.activeElement)).toBe(true))
-    await findTooltip()
+    await waitFor(() => expect(within(card).getByRole("button", { name: "variant default" })).toHaveFocus())
+    await expect(await findTooltip()).toHaveTextContent("default")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(tooltip()).toBeNull())
     await userEvent.keyboard("{Escape}")
@@ -439,8 +441,8 @@ export const FailingToDraw: Story = {
     async () => {
       await openComponents()
       failingToDraw({
-        "nova/Card": "useSidebar must be used within a SidebarProvider.",
-        "nova/Table": "Cannot read properties of undefined (reading 'map')"
+        "shadcn/Card": "useSidebar must be used within a SidebarProvider.",
+        "shadcn/Table": "Cannot read properties of undefined (reading 'map')"
       })
     }
   ],

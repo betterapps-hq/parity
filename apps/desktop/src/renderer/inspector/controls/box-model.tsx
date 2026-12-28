@@ -601,7 +601,7 @@ export function SpacingPreview({
             : { display: "flex", flexDirection: "column" }
         }
       >
-        {!first && <div className="h-8 bg-neutral-100 px-3 text-xs leading-8 text-neutral-500">Header</div>}
+        {!first && <div className="h-8 bg-neutral-100 px-3 text-xs leading-8 text-neutral-600">Header</div>}
         <div ref={layer} aria-label="Plans" className="rounded-md bg-neutral-50" style={style}>
           {bands}
           <div className="relative flex flex-col gap-1.5">
@@ -610,7 +610,7 @@ export function SpacingPreview({
             <div className="rounded bg-neutral-200 px-2 py-1 text-xs">Pro plan</div>
           </div>
         </div>
-        <div className="h-8 bg-neutral-100 px-3 text-xs leading-8 text-neutral-500">Footer</div>
+        <div className="h-8 bg-neutral-100 px-3 text-xs leading-8 text-neutral-600">Footer</div>
       </div>
     </div>
   )

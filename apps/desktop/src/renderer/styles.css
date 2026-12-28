@@ -627,14 +627,14 @@ textarea,
   --process-running: oklch(0.72 0.17 158);
   --process-starting: oklch(0.8 0.15 78);
   --process-failed: oklch(0.64 0.22 25);
-  --process-stopped: oklch(0.6 0.01 260);
+  --process-stopped: oklch(0.55 0.01 260);
 }
 
 .dark {
   --process-running: oklch(0.78 0.17 158);
   --process-starting: oklch(0.84 0.15 80);
   --process-failed: oklch(0.7 0.2 25);
-  --process-stopped: oklch(0.55 0.01 260);
+  --process-stopped: oklch(0.62 0.01 260);
 }
 
 /*

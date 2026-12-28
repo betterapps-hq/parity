@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { PanelSection } from "../../chrome/PanelSection.tsx"
+import { untilVisible } from "../../stories/fixtures.tsx"
 import { SpacingPreview } from "./box-model.tsx"
 import { Playground } from "./playground.tsx"
 import { type Sides, sideRules, sidesWrites } from "./sides-writes.ts"
@@ -106,7 +107,7 @@ export const LockedNearestToken: Story = {
     const field = canvas.getByRole("combobox", { name: "Vertical padding" })
     await userEvent.clear(field)
     await userEvent.type(field, "1.4rem")
-    await expect(await canvas.findByRole("option", { name: /gutter/ })).toBeVisible()
+    await untilVisible(canvas.findByRole("option", { name: /gutter/ }))
     await expect(canvas.queryByRole("option", { name: /inset/ })).toBeNull()
   }
 }
@@ -121,6 +122,7 @@ export const Percentage: Story = { render: () => <Padding start={[px(16), { perc
 
 /** 5% across, its glyph dragged 20 screen pixels right: a percent each, so 25%, still a percentage. */
 export const PercentageScrubbed: Story = {
+  parameters: { demo: true },
   render: () => <Padding start={[px(16), { percent: 5 }, px(16), { percent: 5 }]} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -137,7 +139,7 @@ export const PercentageScrubbed: Story = {
     glyph.dispatchEvent(new PointerEvent("pointermove", at(22)))
     glyph.dispatchEvent(new PointerEvent("pointerup", at(22)))
     await waitFor(() => expect(field).toHaveValue("25"))
-    await expect(canvas.getAllByText(/px-\[25%\]/).length).toBeGreaterThan(0)
+    await expect(canvas.getAllByText(/padding-inline: 25%/).length).toBeGreaterThan(0)
   }
 }
 

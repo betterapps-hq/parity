@@ -132,7 +132,7 @@ function ListMenu({
           </Hint>
         }
       />
-      <PopoverContent align="end" className="w-64 gap-0 py-3 pr-1 pl-3">
+      <PopoverContent aria-label={title} align="end" className="w-64 gap-0 py-3 pr-1 pl-3">
         <CloseMenu value={() => setOpen(false)}>
           <PanelSectionTitle title={title} count={count} action={action} spacing="mb-2 pr-2" />
           <div className="max-h-96 overflow-y-auto">{children}</div>

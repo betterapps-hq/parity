@@ -229,6 +229,8 @@ export function LensWorkspace<Id extends string>({
     const next = dockAdapter(api, (id): id is Id => id !== undefined && known.has(id), popoutUrl, windowPlaces)
     next.lay(opening)
     setDock(next)
+    // With the dock, so the panels don't go for a moment, as they do with every tab closed, and draw again.
+    setLayout(next.layout())
   }
 
   const onDidDrop = (event: DockviewDidDropEvent) => {

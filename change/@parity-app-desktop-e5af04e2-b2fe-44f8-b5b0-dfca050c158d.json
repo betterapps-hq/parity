@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Opening Settings on one setting goes to it; faint text is easier to read and more controls have names for screen readers",
+  "packageName": "@parity-app/desktop",
+  "email": "ajcraswell@gmail.com",
+  "dependentChangeType": "patch"
+}

@@ -175,13 +175,13 @@ export function TokenDetail({
           </Hint>
         )}
       </div>
-      <header className="flex flex-col gap-0.5 p-3">
+      <div className="flex flex-col gap-0.5 p-3">
         <div className="flex items-baseline gap-3">
           <h3 className="min-w-0 flex-1 truncate font-mono text-sm">{preview.name}</h3>
           {comesTo && <span className="shrink-0 font-mono text-sm text-muted-foreground tabular-nums">{comesTo}</span>}
         </div>
         {token.description && <p className="type-description text-muted-foreground">{token.description}</p>}
-      </header>
+      </div>
       <form
         data-token-editing={editing || undefined}
         onSubmit={(event) => {
@@ -292,7 +292,7 @@ export function TokenDetail({
             </>
           )}
         </dl>
-        <footer className="flex min-h-11 items-center gap-2 border-t px-3 py-2">
+        <div className="flex min-h-11 items-center gap-2 border-t px-3 py-2">
           {editing ? (
             <>
               <p className="type-message min-w-0 flex-1 text-muted-foreground">{applyHint(valid, changed)}</p>
@@ -327,7 +327,7 @@ export function TokenDetail({
               <CopyMenu token={preview} />
             </>
           )}
-        </footer>
+        </div>
       </form>
     </div>
   )

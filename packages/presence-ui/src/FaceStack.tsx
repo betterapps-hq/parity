@@ -130,7 +130,7 @@ function YourFace({ you, others, size, onPresent, showPointers, onShowPointersCh
         />
         <TooltipContent side="bottom">You</TooltipContent>
       </Tooltip>
-      <PopoverContent align="end" sideOffset={10} className="w-72 gap-0 overflow-hidden p-0">
+      <PopoverContent aria-label="You" align="end" sideOffset={10} className="w-72 gap-0 overflow-hidden p-0">
         <YouCard
           you={you}
           others={others}

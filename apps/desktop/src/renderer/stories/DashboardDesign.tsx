@@ -30,7 +30,7 @@ export function DashboardDesign({
     <div className="relative flex w-[300px] flex-col gap-2.5 bg-white p-3 font-sans text-neutral-900">
       <div className="flex items-center justify-between">
         {mark("heading", <span className="block text-[13px] font-semibold">Dashboard</span>)}
-        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[9px] text-neutral-500">This week</span>
+        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[9px] text-neutral-600">This week</span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {order.map((id) => (
@@ -64,7 +64,7 @@ export function DashboardDesign({
           ].map(([name, amount]) => (
             <span key={name} className="flex justify-between py-1">
               <span>{name}</span>
-              <span className="text-neutral-500 tabular-nums">{amount}</span>
+              <span className="text-neutral-600 tabular-nums">{amount}</span>
             </span>
           ))}
         </div>

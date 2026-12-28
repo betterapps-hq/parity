@@ -534,6 +534,7 @@ export function NotificationSettings({ className = "" }: { className?: string })
                 <span className="text-xs text-muted-foreground">To andrew@buildkit.dev</span>
               </span>
               <AppSelect
+                aria-label="Email"
                 variant="dialog"
                 size="sm"
                 className="w-40"
@@ -576,7 +577,7 @@ export function EmailDigest() {
       <div className="flex items-center gap-2.5 border-b border-neutral-200 px-8 py-5">
         <ParityMark size={24} />
         <span className="text-sm font-semibold">Parity</span>
-        <span className="ml-auto text-xs text-neutral-500">Thursday, 9:00</span>
+        <span className="ml-auto text-xs text-neutral-600">Thursday, 9:00</span>
       </div>
       <div className="flex flex-col gap-6 px-8 py-7">
         <div className="flex flex-col gap-1">
@@ -587,7 +588,7 @@ export function EmailDigest() {
           </p>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">Needs you</span>
+          <span className="text-xs font-semibold tracking-wide text-neutral-600 uppercase">Needs you</span>
           {forYou.map((notice) => (
             <div key={notice.id} className="flex items-start gap-3 border-b border-neutral-100 py-3 last:border-0">
               <Avatar person={notice.who} size={28} />
@@ -606,7 +607,7 @@ export function EmailDigest() {
           Open your inbox
         </span>
       </div>
-      <div className="border-t border-neutral-200 bg-neutral-50 px-8 py-4 text-xs leading-relaxed text-neutral-500">
+      <div className="border-t border-neutral-200 bg-neutral-50 px-8 py-4 text-xs leading-relaxed text-neutral-600">
         You get this summary each morning something happens.{" "}
         <span className="text-neutral-700 underline">Change how often</span> or{" "}
         <span className="text-neutral-700 underline">stop these emails</span>.

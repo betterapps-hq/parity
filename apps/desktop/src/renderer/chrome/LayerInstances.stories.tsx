@@ -35,7 +35,7 @@ export const ComponentWithoutStyle: Story = {
         "project.components": async (_params, usual) => {
           const components = await usual()
 
-          return { ...components, "nova/Badge": { ...components["nova/Badge"]!, takesStyle: false } }
+          return { ...components, "shadcn/Badge": { ...components["shadcn/Badge"]!, takesStyle: false } }
         }
       })
       await pick("Pricing", "Badge")()

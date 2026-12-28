@@ -535,7 +535,7 @@ export function FourSidesField({
   }
 
   return (
-    <div className={doesNothing ? "opacity-50" : undefined}>
+    <div data-faded={Boolean(doesNothing) || undefined} className="data-faded:opacity-50">
       <Field
         label={label}
         hint={[doesNothing, hint].filter(Boolean).join("\n") || undefined}

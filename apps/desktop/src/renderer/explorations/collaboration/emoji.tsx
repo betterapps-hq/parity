@@ -293,7 +293,7 @@ export function EmojiPopover({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger render={children} />
-      <PopoverContent align={align} side={side} className="w-auto p-0">
+      <PopoverContent aria-label="Pick an emoji" align={align} side={side} className="w-auto p-0">
         <EmojiPicker
           onPick={(emoji) => {
             onPick(emoji)

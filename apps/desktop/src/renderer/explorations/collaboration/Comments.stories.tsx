@@ -22,7 +22,7 @@ type Story = StoryObj<typeof meta>
 function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-xs text-white/45">{label}</span>
+      <span className="text-xs text-white/50">{label}</span>
       {children}
     </div>
   )

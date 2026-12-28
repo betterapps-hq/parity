@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
+import { untilVisible } from "../../stories/fixtures.tsx"
 import { TokenList } from "./field-parts.tsx"
 import { Playground } from "./playground.tsx"
 import { measured, type PresetLayer, presetWrites, type TypeField, typeOf } from "./preset-data.ts"
@@ -140,7 +141,7 @@ export const Picking: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.type(canvas.getByRole("combobox", { name: "Preset" }), "bo")
-    await expect(await canvas.findByRole("option", { name: /body/ })).toBeVisible()
+    await untilVisible(canvas.findByRole("option", { name: /body/ }))
   }
 }
 

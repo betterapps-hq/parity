@@ -66,11 +66,37 @@ jobs:
   e2e:
     uses: ./.github/workflows/app.yml
 
+  # Every story in the app's Storybook as a test in Chromium, accessibility included (docs/storybook.md, PAR-1339). On
+  # Ubuntu only, since stories draw the same on each system. Four runners share them, to keep the wait short.
+  stories:
+    name: Story tests (${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # One shard's failures don't hide another's.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    # A newer push to the same branch or pull request cancels the run still going, as ci-verify.yml's runs do.
+    concurrency:
+      group: stories-${{ github.ref }}-${{ matrix.shard }}
+      cancel-in-progress: true
+    steps:
+      - uses: betterapps-hq/pipelines/github/actions/setup@main
+      - name: Install Chromium
+        run: >-
+          node scripts/retry.ts pnpm --filter @parity-app/desktop exec playwright install --with-deps --only-shell
+          chromium
+      - name: Test the stories
+        run: pnpm --filter @parity-app/desktop exec vp test run --config .storybook/vitest.config.ts --shard="$SHARD"
+        env:
+          SHARD: ${{ matrix.shard }}/4
+
   # The one check the main branch's ruleset requires, so it needn't change when jobs or systems do.
   ci-passes:
     name: CI passes
     if: always()
-    needs: [verify, checks, e2e]
+    needs: [verify, checks, e2e, stories]
     runs-on: ubuntu-latest
     steps:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')

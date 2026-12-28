@@ -90,6 +90,7 @@ export function CommentPin({
 
   return (
     <span
+      data-faded={state === "resolved" || state === "elsewhere" || undefined}
       className={`relative inline-flex items-center p-[3px] shadow-[0_4px_14px_rgb(0_0_0/0.45)] transition-[scale,background-color,box-shadow,opacity] duration-200 ease-out ${teardrop} ${ring} ${
         state === "selected" ? "scale-110 bg-[oklch(0.6_0.19_255)] text-white" : "bg-popover"
       } origin-bottom-left ${className}`}

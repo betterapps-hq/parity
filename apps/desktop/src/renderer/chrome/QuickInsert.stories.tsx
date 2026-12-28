@@ -132,7 +132,7 @@ export const NothingSelected: Story = {
       const made = example().doc.design(example().selection.get().design ?? "")
       await expect(made).toMatchObject({
         name: "Badge",
-        root: { children: [{ type: "component", component: "nova/Badge" }] }
+        root: { children: [{ type: "component", component: "shadcn/Badge" }] }
       })
     })
   }

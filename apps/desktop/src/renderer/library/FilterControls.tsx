@@ -149,7 +149,7 @@ export function MoreFilters({ filters, chosen, set, onChoose }: MoreFiltersProps
           </Badge>
         )}
       </PopoverTrigger>
-      <PopoverContent align="end" className="flex w-80 flex-col gap-3">
+      <PopoverContent aria-label="Filters" align="end" className="flex w-80 flex-col gap-3">
         {filters.map((filter) => (
           <div key={filter.id} className="flex min-h-9 items-center justify-between gap-3">
             <span className="text-sm">{filter.name}</span>

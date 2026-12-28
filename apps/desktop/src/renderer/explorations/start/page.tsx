@@ -335,7 +335,7 @@ function Inbox({ enabled }: { enabled: boolean }) {
           </button>
         }
       />
-      <PopoverContent align="end" sideOffset={6} className="w-[380px] gap-0 p-0">
+      <PopoverContent aria-label="Inbox" align="end" sideOffset={6} className="w-[380px] gap-0 p-0">
         <header className="flex h-11 items-center justify-between border-b px-4">
           <span className="text-sm font-semibold">Inbox</span>
           {waiting.length > 0 && (
@@ -571,7 +571,7 @@ export function CanvasArt({
   className?: string
 }) {
   const { look } = project
-  const label = "absolute -top-[18px] left-0 text-[11px] font-medium whitespace-nowrap text-white/45"
+  const label = "absolute -top-[18px] left-0 text-[11px] font-medium whitespace-nowrap text-white/50"
   const frame = "absolute overflow-visible rounded-[5px] shadow-[0_16px_40px_-10px_rgb(0_0_0/0.7)] ring-1 ring-white/10"
 
   return (

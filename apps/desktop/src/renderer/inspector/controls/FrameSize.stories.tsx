@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { framePx, FramePreview, FrameSection, type FrameWidth } from "./controls.tsx"
 import { isFixedSize } from "./data.ts"
-import { useTokens } from "./field-parts.tsx"
 import { Playground } from "./playground.tsx"
+import { standInTokenSets } from "./stand-in-tokens.ts"
 
 /**
  * A design's frame, typed (PAR-186): its width and height in the viewport shown, which the section's header names
@@ -24,7 +24,6 @@ type Story = StoryObj<typeof meta>
 function Frame({ width, height }: { width: FrameWidth; height?: number }) {
   const [frame, setFrame] = useState({ width, height })
   const [hugged, setHugged] = useState<number>()
-  const breakpoints = useTokens("breakpoint").tokens
 
   const stored = {
     viewport: "Desktop",
@@ -35,7 +34,13 @@ function Frame({ width, height }: { width: FrameWidth; height?: number }) {
   return (
     <Playground
       writes={{ stored, css: [] }}
-      preview={<FramePreview width={framePx(frame.width, breakpoints)} height={frame.height} onHug={setHugged} />}
+      preview={
+        <FramePreview
+          width={framePx(frame.width, standInTokenSets.breakpoint)}
+          height={frame.height}
+          onHug={setHugged}
+        />
+      }
     >
       <FrameSection frame={frame} hugged={hugged} onChange={setFrame} />
     </Playground>
