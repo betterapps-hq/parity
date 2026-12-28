@@ -5,12 +5,14 @@ import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import {
   example,
   failingToDraw,
+  findTooltip,
   holdToast,
   keepingLinks,
   makingPreviews,
   never,
   openProject,
-  ProjectStage
+  ProjectStage,
+  tooltip
 } from "../stories/fixtures.tsx"
 import { answering, answerNext, askWindow, service } from "../stories/host.ts"
 import { storyCatalog } from "../stories/libraries.ts"
@@ -222,18 +224,24 @@ export const ComponentCardOpen: Story = {
 }
 
 /**
- * From the keyboard: the right arrow on a row opens its card and moves focus into it, to its first button. Tab goes
- * through its buttons. Escape closes the card, giving focus back to the row.
+ * From the keyboard: the right arrow on a row opens its card and moves focus into it, to the first variant, whose name
+ * shows in a tooltip. Tab goes through its variants and buttons. Escape closes the tooltip, then the card, giving focus
+ * back to the row.
  */
 export const ComponentCardFromKeyboard: Story = {
   loaders: [openWithPreviews],
   play: async ({ canvasElement }) => {
     await showKit(canvasElement)
     const row = await kitButton(canvasElement)
+    // The card has its variants once the component has a picture, and focus goes to what it has as it opens.
+    await waitFor(() => expect(row.querySelector("img")).not.toBeNull())
     row.focus()
     await userEvent.keyboard("{ArrowRight}")
     const card = await within(document.body).findByRole("dialog")
-    await waitFor(() => expect(card.contains(document.activeElement)).toBe(true))
+    await waitFor(() => expect(within(card).getByRole("button", { name: "variant default" })).toHaveFocus())
+    await expect(await findTooltip()).toHaveTextContent("default")
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() => expect(tooltip()).toBeNull())
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(row).toHaveFocus())
   }
