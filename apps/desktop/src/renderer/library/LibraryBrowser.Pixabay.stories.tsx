@@ -1,6 +1,7 @@
 import { pixabay } from "@parity-app/connectors"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
+import { menuGone } from "../chrome/inspector-stories.tsx"
 import { never, untilVisible } from "../stories/fixtures.tsx"
 import { answeringSearches, rememberingSearches } from "../stories/host.ts"
 import { browserStage, body, opening, results, taken } from "./browser-stories.tsx"
@@ -75,6 +76,7 @@ export const ChooseAType: Story = {
     await results()
     await userEvent.click(body().getByRole("combobox", { name: "Type" }))
     await userEvent.click(await body().findByRole("option", { name: "Vectors" }))
+    await menuGone()
     await body().findByText(/^\d+ vectors$/)
     await expect(body().getByRole("textbox", { name: "Describe a vector" })).toHaveValue("logo")
   }
