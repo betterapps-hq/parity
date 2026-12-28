@@ -22,13 +22,18 @@ export default defineConfig((env) => {
       name: "stories",
       // A file's first story also loads the app and the example project.
       testTimeout: 90_000,
+      setupFiles: [`${import.meta.dirname}/collect-garbage.ts`],
       browser: {
         enabled: true,
         headless: true,
         // The example project is read before the first story opens, which on a machine with nothing cached takes a while.
         connectTimeout: 300_000,
         // Panels and menus come and go at once, so no story clicks on one that's on its way out.
-        provider: playwright({ contextOptions: { reducedMotion: "reduce" } }),
+        provider: playwright({
+          contextOptions: { reducedMotion: "reduce" },
+          // For collect-garbage.ts.
+          launchOptions: { args: ["--js-flags=--expose-gc"] }
+        }),
         instances: [{ browser: "chromium" }]
       }
     }
