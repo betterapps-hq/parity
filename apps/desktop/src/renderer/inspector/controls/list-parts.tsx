@@ -178,7 +178,8 @@ export function ListRow({
 
   const content = (
     <div
-      className={`grid min-w-0 flex-1 items-center gap-x-1 ${after === undefined ? "" : "grid-cols-[minmax(0,1fr)_auto]"} ${off ? "opacity-50" : ""}`}
+      data-faded={off || undefined}
+      className={`grid min-w-0 flex-1 items-center gap-x-1 data-faded:opacity-50 ${after === undefined ? "" : "grid-cols-[minmax(0,1fr)_auto]"}`}
     >
       <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-1">{entry}</div>
       {after}

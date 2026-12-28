@@ -215,6 +215,7 @@ function Tile({ image, url, size, fresh, past, onInsert, onRemove, onShow }: Til
           onClick={(event) => event.preventBaseUIHandler()}
         />
         <PopoverContent
+          aria-label={image.name}
           className="w-80 p-0"
           align="start"
           side="right"

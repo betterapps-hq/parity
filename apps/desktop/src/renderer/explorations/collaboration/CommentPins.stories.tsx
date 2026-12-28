@@ -139,7 +139,7 @@ export const LostTheirPlace: Story = {
       <div className="grid w-fit grid-cols-2 gap-x-10 gap-y-8">
         {lost.map(({ label, pin, thread: lostThread }) => (
           <div key={label} className="flex flex-col gap-3">
-            <span className="text-xs text-white/45">{label}</span>
+            <span className="text-xs text-white/50">{label}</span>
             <div className="flex items-start gap-3">
               <div className="pt-1">{pin}</div>
               <Thread thread={lostThread} onClose={() => undefined} />
@@ -200,7 +200,7 @@ export const PlacingAComment: Story = {
                 />
                 <span
                   className="absolute -top-6 -left-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-white"
-                  style={{ background: commentBlue }}
+                  style={{ background: "oklch(0.54 0.18 250)" }}
                 >
                   Plan card
                 </span>

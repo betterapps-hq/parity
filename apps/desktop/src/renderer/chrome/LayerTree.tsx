@@ -1522,7 +1522,7 @@ const LayerRow = memo(function LayerRow({
             onPointerLeave={() => handlers.hover(row, false)}
             className={`group relative flex h-7 cursor-default items-center gap-1.5 pr-2 ${
               background
-            } ${hidden ? "text-muted-foreground/60" : ""}`}
+            } ${hidden ? "text-muted-foreground" : ""}`}
             style={{ paddingLeft: 8 + (level + row.depth) * 14 }}
           >
             {selected && <span className="absolute inset-y-0 left-0 w-0.5" style={{ background: color }} />}
@@ -1577,6 +1577,7 @@ const LayerRow = memo(function LayerRow({
             {renaming ? (
               <NameInput
                 ref={focusOnMount}
+                aria-label="Name"
                 defaultValue={label}
                 onClick={(event) => event.stopPropagation()}
                 onFocus={(event) => event.currentTarget.select()}

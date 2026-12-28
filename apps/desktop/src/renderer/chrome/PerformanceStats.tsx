@@ -84,7 +84,7 @@ export function PerformanceStats() {
           </Hint>
         }
       />
-      <PopoverContent side="top" align="end" className="w-80 gap-0 p-0 text-xs">
+      <PopoverContent aria-label="Performance" side="top" align="end" className="w-80 gap-0 p-0 text-xs">
         <div className="flex items-center justify-between gap-2 border-b py-1.5 pr-1.5 pl-3">
           <span className="text-sm font-medium">Performance</span>
           <Button size="sm" variant="ghost" onClick={() => setPreferences({ performanceStats: false })}>

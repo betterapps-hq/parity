@@ -541,7 +541,10 @@ function LockedValue({ field, preset }: { field: TypeField; preset: TypePreset }
   }
 
   return (
-    <div className="flex h-7 min-w-0 items-center gap-1.5 rounded-md bg-muted px-2 text-xs opacity-50 dark:bg-input/40">
+    <div
+      data-faded
+      className="flex h-7 min-w-0 items-center gap-1.5 rounded-md bg-muted px-2 text-xs opacity-50 dark:bg-input/40"
+    >
       {rowIcons[field] && <span className="flex shrink-0 text-muted-foreground">{rowIcons[field]}</span>}
       {shown}
       {unit && <span className="ml-auto shrink-0 text-muted-foreground">{unit}</span>}

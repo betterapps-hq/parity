@@ -515,7 +515,8 @@ function Number({ n, active }: { n: number; active?: boolean }) {
   return (
     <span
       className={`grid size-[18px] shrink-0 place-items-center rounded-full text-[10px] font-semibold text-white tabular-nums transition-opacity ${active === false ? "opacity-40" : ""}`}
-      style={{ background: violet }}
+      // Darker than the outlines, so the number reads on it.
+      style={{ background: "oklch(0.55 0.16 275)" }}
     >
       {n}
     </span>
@@ -869,7 +870,7 @@ export function ChangesPage({ comparison }: { comparison: Comparison }) {
                   <span className="text-xs font-medium text-white/55">
                     {board.name}
                     {board.from !== undefined && (
-                      <span className="font-normal text-white/40">
+                      <span className="font-normal text-white/50">
                         {" "}
                         v{board.from} approved, v{board.to} for review
                       </span>

@@ -23,7 +23,7 @@
         "src/renderer/{main.tsx,render.ts,settings.tsx}",
         // What the package's scripts and the docs run: dev, inspect, perf, drive, snap and icons.
         "scripts/*.ts",
-        ".storybook/{main,preview}.ts",
+        ".storybook/{main,preview,vitest.config}.ts",
         "src/**/*.stories.tsx",
         "src/**/*.test.ts",
         ".storybook/*.test.ts",
@@ -41,11 +41,7 @@
         "semver",
         "unconfig",
         // Imported by @parity-app/style-schema the same way, to match a CSS value against its property's grammar.
-        "css-tree",
-        // Buildkit's Storybook config adds these addons by path, from its own dependencies; knip's Storybook plugin
-        // counts them as the app's.
-        "@storybook/addon-a11y",
-        "@storybook/addon-vitest"
+        "css-tree"
       ],
       // macOS's own commands: plutil and sips name and brand the dev Electron, top reads memory.
       "ignoreBinaries": ["plutil", "sips", "top"],

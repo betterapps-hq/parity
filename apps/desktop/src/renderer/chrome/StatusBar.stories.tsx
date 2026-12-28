@@ -10,7 +10,8 @@ import {
   openInTurn,
   openProject,
   preferring,
-  projectAt
+  projectAt,
+  untilVisible
 } from "../stories/fixtures.tsx"
 import { answering, askWindow, roots, running, service } from "../stories/host.ts"
 import { actions } from "./actions.ts"
@@ -103,8 +104,8 @@ export const Everything: Story = {
     }
   ],
   play: async () => {
-    await expect(await body().findByRole("button", { name: /Couldn't save/ })).toBeVisible()
-    await expect(await body().findByText("CPU", { exact: false }, { timeout: 4000 })).toBeVisible()
+    await untilVisible(body().findByRole("button", { name: /Couldn't save/ }))
+    await untilVisible(body().findByText("CPU", { exact: false }, { timeout: 4000 }))
   }
 }
 
@@ -135,7 +136,7 @@ export const SaveFailed: Story = {
   ],
   play: async () => {
     void actions.save.run("menu")
-    await expect(await body().findByRole("button", { name: /Couldn't save/ })).toBeVisible()
+    await untilVisible(body().findByRole("button", { name: /Couldn't save/ }))
     await holdToast("Couldn't save the project")
   }
 }
@@ -173,7 +174,7 @@ export const AutosaveFailed: Story = {
     }
   ],
   play: async () => {
-    await expect(await body().findByText("Couldn't save", {}, { timeout: 3000 })).toBeVisible()
+    await untilVisible(body().findByText("Couldn't save", {}, { timeout: 3000 }))
     await holdToast(/Couldn't save/)
   }
 }
@@ -227,7 +228,7 @@ export const PerformanceStats: Story = {
     }
   ],
   play: async () => {
-    await expect(await body().findByText("CPU", { exact: false }, { timeout: 4000 })).toBeVisible()
+    await untilVisible(body().findByText("CPU", { exact: false }, { timeout: 4000 }))
   }
 }
 
@@ -258,7 +259,7 @@ export const ShowsComponents: Story = {
   play: async () => {
     await frameDesigns("Pricing", "Dashboard")
     await userEvent.click(statusBar().getByRole("button", { name: /components$/ }))
-    await expect(await body().findByRole("tab", { name: /Components/, selected: true })).toBeVisible()
+    await untilVisible(body().findByRole("tab", { name: /Components/, selected: true }))
   }
 }
 
@@ -275,7 +276,7 @@ export const ShowsTokens: Story = {
   play: async () => {
     await frameDesigns("Pricing", "Dashboard")
     await userEvent.click(statusBar().getByRole("button", { name: /tokens$/ }))
-    await expect(await body().findByRole("tab", { name: /Tokens/, selected: true })).toBeVisible()
+    await untilVisible(body().findByRole("tab", { name: /Tokens/, selected: true }))
   }
 }
 

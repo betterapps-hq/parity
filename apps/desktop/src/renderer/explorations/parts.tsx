@@ -159,7 +159,7 @@ export function Avatar({ person, size = 24, className = "" }: { person: Person; 
         fontSize: Math.round(size * 0.38),
         background: person.agent
           ? `linear-gradient(135deg, ${accent(person.hue, 0.72, 0.16)}, ${accent(person.hue + 50, 0.62, 0.18)})`
-          : accent(person.hue, 0.6, 0.13)
+          : accent(person.hue, 0.53, 0.13)
       }}
       title={person.name}
     >
@@ -685,7 +685,7 @@ export function TemplateArt({
     >
       {kind === "blank" ? (
         <div className="absolute inset-x-[18%] top-[16%] bottom-[-6%] grid place-items-center rounded-t-md border border-dashed border-white/15">
-          <Plus className="size-5 text-white/40" />
+          <Plus className="size-5 text-white/50" />
         </div>
       ) : (
         <div className="absolute inset-x-[14%] top-[14%] bottom-[-8%] overflow-hidden rounded-t-md shadow-[0_10px_30px_rgb(0_0_0/0.5)] ring-1 ring-white/10">

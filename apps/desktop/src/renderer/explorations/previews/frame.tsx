@@ -12,7 +12,7 @@ export function Labeled({ label, note, children }: { label: string; note?: strin
     <div className="flex flex-col gap-2">
       <div className="flex flex-col">
         <span className="text-xs text-white/60">{label}</span>
-        {note && <span className="text-[11px] text-white/35">{note}</span>}
+        {note && <span className="text-[11px] text-white/50">{note}</span>}
       </div>
       {children}
     </div>
@@ -78,11 +78,11 @@ export function CanvasBeside({ children }: { children?: ReactNode }) {
   return (
     <div className="relative min-w-0 flex-1 overflow-hidden rounded-lg border border-white/5 bg-[#101014]">
       <div className="absolute top-16 left-20 flex flex-col gap-2">
-        <span className="text-xs text-white/40">Team members</span>
+        <span className="text-xs text-white/50">Team members</span>
         <div className="h-[300px] w-[420px] rounded-sm bg-white/[0.06]" />
       </div>
       <div className="absolute top-16 left-[520px] flex flex-col gap-2">
-        <span className="text-xs text-white/40">Pricing</span>
+        <span className="text-xs text-white/50">Pricing</span>
         <div className="h-[260px] w-[360px] rounded-sm bg-white/[0.06]" />
       </div>
       {children}

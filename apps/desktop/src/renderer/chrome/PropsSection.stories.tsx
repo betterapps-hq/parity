@@ -3,7 +3,7 @@ import { layersSelection } from "@parity-app/editor"
 import { updateContainer } from "@parity-app/multiplayer"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { userEvent, within } from "storybook/test"
-import { PropsSection } from "../inspector/sections/PropsSection.tsx"
+import { AttributesSection, PropsSection } from "../inspector/sections/PropsSection.tsx"
 import { design, example, node } from "../stories/fixtures.tsx"
 import { inspecting, search, SectionStage, slowly } from "./inspector-stories.tsx"
 
@@ -91,6 +91,7 @@ export const ChoosingAVariant: Story = {
 
 /** Adding to an icon: its color and stroke width are SVG attributes it passes on, found in Attributes. */
 export const AddingAnIconAttribute: Story = {
+  render: () => <AttributesSection />,
   loaders: [pick("Plan card", "lucide/Check")],
   play: async ({ canvasElement }) => {
     await userEvent.click(await within(canvasElement).findByRole("button", { name: "Add an attribute" }, slowly))

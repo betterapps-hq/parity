@@ -236,7 +236,7 @@ function DesignCheck({ entry }: { entry: ContainerEntry }) {
           </div>
         )}
         {shown && (
-          <div className={faded ? "opacity-50 transition-opacity" : "transition-opacity"}>
+          <div data-faded={faded || undefined} className="transition-opacity data-faded:opacity-50">
             <Findings entry={entry} check={shown} />
           </div>
         )}
@@ -378,7 +378,7 @@ function ImpactTally({ groups }: { groups: RuleGroup[] }) {
         return (
           <li
             key={impact}
-            className={`flex flex-col items-center gap-0.5 py-2.5 ${count === 0 ? "text-muted-foreground/50" : tone}`}
+            className={`flex flex-col items-center gap-0.5 py-2.5 ${count === 0 ? "text-muted-foreground" : tone}`}
           >
             {/* A Figure: a number read at a glance. */}
             <span className="flex items-center gap-1 text-base font-semibold tabular-nums">
@@ -596,6 +596,7 @@ function ContrastSample({ contrast }: { contrast: ContrastDetail }) {
       <span
         className="grid h-9 w-12 shrink-0 place-items-center rounded-md border text-base"
         style={{ color: foreground, background, fontWeight: bold ? 700 : 500 }}
+        data-contrast-sample
         aria-hidden
       >
         Aa
@@ -677,6 +678,7 @@ function ContrastFixRow({
       <span
         className="grid h-7 w-12 shrink-0 place-items-center rounded-md border text-sm"
         style={{ color: fix.color, background: contrast.background, fontWeight: contrast.bold ? 700 : 500 }}
+        data-contrast-sample
         aria-hidden
       >
         Aa

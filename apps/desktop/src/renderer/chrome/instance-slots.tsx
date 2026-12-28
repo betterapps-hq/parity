@@ -153,6 +153,7 @@ function SlotCard({
       {/* The row opens its card by resting on it or by a key; a click opens its list instead. */}
       <PopoverTrigger render={children} nativeButton={false} onClick={(event) => event.preventBaseUIHandler()} />
       <PopoverContent
+        aria-label={`${slot.name} slot`}
         className="flex w-72 flex-col gap-2 p-3"
         align="start"
         side="left"

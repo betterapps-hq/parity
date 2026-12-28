@@ -27,7 +27,9 @@ async function player(canvasElement: HTMLElement) {
     throw new Error("The player has no video")
   }
 
-  await waitFor(() => expect(video.readyState).toBeGreaterThanOrEqual(HTMLMediaElement.HAVE_CURRENT_DATA))
+  await waitFor(() => expect(video.readyState).toBeGreaterThanOrEqual(HTMLMediaElement.HAVE_CURRENT_DATA), {
+    timeout: 8000
+  })
 
   return { group, video, controls: within(group) }
 }

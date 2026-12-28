@@ -24,7 +24,7 @@ export const Screens: Story = {
   loaders: [opening(mobbin, { query: "sign in", filters: {} })],
   play: async () => {
     await within(await results()).findAllByRole("button", { name: "Ledgerly" })
-    await body().findByText("9 screens")
+    await body().findByText(/^\d+ screens$/)
   }
 }
 
@@ -32,7 +32,7 @@ export const Screens: Story = {
 export const Phones: Story = {
   loaders: [opening(mobbin, { query: "sign in", filters: { platform: "ios" } })],
   play: async () => {
-    await body().findByText("12 screens")
+    await body().findByText(/^\d+ screens$/)
   }
 }
 

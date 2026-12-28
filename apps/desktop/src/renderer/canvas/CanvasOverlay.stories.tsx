@@ -121,7 +121,8 @@ export const Measuring: Story = onCanvas(
   () => select(layersSelection(design("Pricing"), [node("Pricing", "Headline")]))(),
   () => {
     example().selection.setHover({ design: design("Pricing"), node: node("Pricing", "Billing period") })
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Alt", altKey: true }))
+    // From the body, as a key pressed with nothing focused is.
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Alt", altKey: true, bubbles: true }))
   }
 )
 

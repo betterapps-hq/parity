@@ -727,7 +727,7 @@ function Row({
   }
 
   return (
-    <div className={row.off ? "opacity-50" : ""}>
+    <div data-faded={row.off || undefined} className="data-faded:opacity-50">
       {/* A long declaration wraps its value onto a second line rather than cutting it, as DevTools' Styles pane does. */}
       <div
         className={`flex min-h-7 items-start gap-1.5 rounded-md border py-1 pr-1 pl-1.5 text-xs dark:bg-input/30 ${reason === undefined ? "" : "border-destructive"}`}

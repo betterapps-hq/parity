@@ -105,7 +105,7 @@ export function InboxPage() {
               />
               <div className="relative mx-auto w-[280px]">
                 <span className="text-[11px] font-medium text-white/55">
-                  Pricing <span className="text-white/35">Phone, v14</span>
+                  Pricing <span className="text-white/50">Phone, v14</span>
                 </span>
                 <div className="relative mt-2">
                   <div className="overflow-hidden rounded-[5px] shadow-[0_16px_40px_-10px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
@@ -115,7 +115,7 @@ export function InboxPage() {
                     <CommentPin people={[jonas, maya]} state="selected" replies={1} />
                   </Pin>
                 </div>
-                <p className="mt-5 text-center text-xs text-white/45">The board as it is now, with its open thread.</p>
+                <p className="mt-5 text-center text-xs text-white/50">The board as it is now, with its open thread.</p>
               </div>
             </div>
             <div className="w-[23.5rem] shrink-0 overflow-y-auto border-l p-3">

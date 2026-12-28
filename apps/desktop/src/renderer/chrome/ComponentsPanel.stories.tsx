@@ -5,14 +5,12 @@ import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import {
   example,
   failingToDraw,
-  findTooltip,
   holdToast,
   keepingLinks,
   makingPreviews,
   never,
   openProject,
-  ProjectStage,
-  tooltip
+  ProjectStage
 } from "../stories/fixtures.tsx"
 import { answering, answerNext, askWindow, service } from "../stories/host.ts"
 import { storyCatalog } from "../stories/libraries.ts"
@@ -213,7 +211,7 @@ export const ComponentCardOpen: Story = {
     await showKit(canvasElement)
     await userEvent.hover(await kitButton(canvasElement))
     const card = await within(document.body).findByRole("dialog")
-    await expect(within(card).getByText("@buildkitgg/shadcn-baseui-nova")).toBeInTheDocument()
+    await expect(within(card).getByText("@buildkitgg/shadcn")).toBeInTheDocument()
 
     for (const name of ["Insert", "Open file", "variant outline"]) {
       await expect(within(card).getByRole("button", { name })).toBeInTheDocument()
@@ -224,9 +222,8 @@ export const ComponentCardOpen: Story = {
 }
 
 /**
- * From the keyboard: the right arrow on a row opens its card and moves focus into it, to the first variant, whose name
- * shows in a tooltip. Tab goes through its variants and buttons. Escape closes the tooltip, then the card, giving focus
- * back to the row.
+ * From the keyboard: the right arrow on a row opens its card and moves focus into it, to its first button. Tab goes
+ * through its buttons. Escape closes the card, giving focus back to the row.
  */
 export const ComponentCardFromKeyboard: Story = {
   loaders: [openWithPreviews],
@@ -237,9 +234,6 @@ export const ComponentCardFromKeyboard: Story = {
     await userEvent.keyboard("{ArrowRight}")
     const card = await within(document.body).findByRole("dialog")
     await waitFor(() => expect(card.contains(document.activeElement)).toBe(true))
-    await findTooltip()
-    await userEvent.keyboard("{Escape}")
-    await waitFor(() => expect(tooltip()).toBeNull())
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(row).toHaveFocus())
   }
@@ -439,8 +433,8 @@ export const FailingToDraw: Story = {
     async () => {
       await openComponents()
       failingToDraw({
-        "nova/Card": "useSidebar must be used within a SidebarProvider.",
-        "nova/Table": "Cannot read properties of undefined (reading 'map')"
+        "shadcn/Card": "useSidebar must be used within a SidebarProvider.",
+        "shadcn/Table": "Cannot read properties of undefined (reading 'map')"
       })
     }
   ],

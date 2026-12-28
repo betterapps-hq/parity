@@ -1090,7 +1090,7 @@ function ListMenu({
           </Hint>
         }
       />
-      <PopoverContent align="end" className="w-64 gap-0 py-3 pr-1 pl-3">
+      <PopoverContent aria-label={label} align="end" className="w-64 gap-0 py-3 pr-1 pl-3">
         <PanelSectionTitle title={label} count={count} action={action} spacing="mb-2 pr-2" />
         <div className="max-h-96 overflow-y-auto">{children}</div>
       </PopoverContent>
@@ -1469,7 +1469,7 @@ function SettingsMenu({ board, previews, changed }: { board: BoardData; previews
           </Hint>
         }
       />
-      <PopoverContent side="top" align="start" className="w-56 gap-0 p-3">
+      <PopoverContent aria-label="Preview settings" side="top" align="start" className="w-56 gap-0 p-3">
         <PreviewSettings board={board} previews={previews} />
       </PopoverContent>
     </Popover>

@@ -2,7 +2,7 @@ import { layersSelection } from "@parity-app/editor"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { AppWindow } from "../App.tsx"
-import { design, example, layerElement, node, onCanvas } from "../stories/fixtures.tsx"
+import { addWelcome, design, example, layerElement, node, onCanvas, welcomeTitle } from "../stories/fixtures.tsx"
 import { items } from "./canvas-menu-stories.tsx"
 
 /**
@@ -183,16 +183,10 @@ export const Interacting: Story = onCanvas(
   }
 )
 
-/** The email field of Sign in, right-clicked: the menu ends with Open in editor, at the line the input is written on. */
-export const OpenInEditor: Story = onCanvas(["Sign in"], undefined, async () => {
-  const input = layerElement("Sign in", "Sign in card").querySelector("input")
-
-  if (!input) {
-    throw new Error("The sign in card draws no input")
-  }
-
-  const box = input.getBoundingClientRect()
+/** Welcome's title, right-clicked: the menu ends with Open in editor, at the line the title is written on. */
+export const OpenInEditor: Story = onCanvas(["Welcome"], addWelcome, async () => {
+  const box = welcomeTitle().getBoundingClientRect()
   const menu = await rightClick({ x: box.left + box.width / 2, y: box.top + box.height / 2 })
   const open = within(menu).getByRole("menuitem", { name: /^Open in editor/ })
-  await expect(open).toHaveTextContent(/input\.tsx:\d+$/)
+  await expect(open).toHaveTextContent(/page-header\.tsx:\d+$/)
 })

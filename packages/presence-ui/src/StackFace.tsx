@@ -51,7 +51,7 @@ export function StackFace({ presence, size, following, stale, defaultOpen, onFol
           {status && <span className="text-background/70">{status}</span>}
         </TooltipContent>
       </Tooltip>
-      <PopoverContent align="end" sideOffset={10} className="w-72 gap-0 overflow-hidden p-0">
+      <PopoverContent aria-label={member.name} align="end" sideOffset={10} className="w-72 gap-0 overflow-hidden p-0">
         <PersonCard presence={presence} following={following} onFollow={closing(onFollow)} onGoTo={closing(onGoTo)} />
       </PopoverContent>
     </Popover>

@@ -148,7 +148,7 @@ export function Levels({ look }: { look: Look }) {
           >
             <span
               className={`grid place-items-center rounded-full border-b-[6px] text-[26px] font-black ${
-                locked ? "text-white/40" : "text-white"
+                locked ? "text-white/50" : "text-white"
               }`}
               style={{
                 width: size,
@@ -343,7 +343,7 @@ export function Play({ look }: { look: Look }) {
             {[0, 1, 2].map((heart) => (
               <Heart
                 key={heart}
-                className={`size-8 ${heart < 2 ? "fill-[oklch(0.68_0.22_25)] text-[oklch(0.68_0.22_25)]" : "text-white/40"}`}
+                className={`size-8 ${heart < 2 ? "fill-[oklch(0.68_0.22_25)] text-[oklch(0.68_0.22_25)]" : "text-white/50"}`}
               />
             ))}
           </span>

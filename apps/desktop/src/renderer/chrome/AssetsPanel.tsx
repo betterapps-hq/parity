@@ -1265,7 +1265,7 @@ function AddIconSet({ trigger }: { trigger?: ReactElement }) {
           )
         }
       />
-      <PopoverContent align="end" className="w-80 p-2">
+      <PopoverContent aria-label="Add an icon set" align="end" className="w-80 p-2">
         <p className="type-description px-1 pb-2 text-muted-foreground">
           Libraries install into the project with its package manager. Any package with a <code>.lib.par</code> file is
           picked up on its own.

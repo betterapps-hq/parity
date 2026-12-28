@@ -121,6 +121,7 @@ export const Percentage: Story = { render: () => <Padding start={[px(16), { perc
 
 /** 5% across, its glyph dragged 20 screen pixels right: a percent each, so 25%, still a percentage. */
 export const PercentageScrubbed: Story = {
+  parameters: { demo: true },
   render: () => <Padding start={[px(16), { percent: 5 }, px(16), { percent: 5 }]} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -137,7 +138,7 @@ export const PercentageScrubbed: Story = {
     glyph.dispatchEvent(new PointerEvent("pointermove", at(22)))
     glyph.dispatchEvent(new PointerEvent("pointerup", at(22)))
     await waitFor(() => expect(field).toHaveValue("25"))
-    await expect(canvas.getAllByText(/px-\[25%\]/).length).toBeGreaterThan(0)
+    await expect(canvas.getAllByText(/padding-inline: 25%/).length).toBeGreaterThan(0)
   }
 }
 

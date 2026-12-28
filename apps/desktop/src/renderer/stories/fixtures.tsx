@@ -1,6 +1,6 @@
 import { Toaster, TooltipProvider } from "@buildkitgg/shadcn"
 import { childNodes, type ComponentRenderStatus, type DesignNode } from "@parity-app/core"
-import { containerEntries, containerEntry } from "@parity-app/multiplayer"
+import { addContainer, containerEntries, containerEntry } from "@parity-app/multiplayer"
 import type { ReactNode } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Box } from "tldraw"
@@ -86,7 +86,7 @@ export function design(name: string): string {
   return entry.key
 }
 
-/** A library component's export, without its library's path: `Badge` for `nova/Badge`. */
+/** A library component's export, without its library's path: `Badge` for `shadcn/Badge`. */
 function exportName(component: string): string {
   return component.slice(component.lastIndexOf("/") + 1)
 }
@@ -147,6 +147,12 @@ export async function openInTurn(...projects: ProjectInfo[]): Promise<void> {
   for (const project of projects) {
     await workspace.open(project.root)
   }
+}
+
+/** Waits until what a story finds shows. A dialog, menu or toast fades in, so it's there a moment before it's visible. */
+export async function untilVisible(found: HTMLElement | Promise<HTMLElement>): Promise<void> {
+  const element = await found
+  await waitFor(() => expect(element).toBeVisible())
 }
 
 /**
@@ -228,6 +234,46 @@ export function onCanvas<Setup, Then>(designs: string[], setup?: () => Setup, th
       await Promise.resolve(then?.())
     }
   }
+}
+
+/**
+ * Adds a Welcome screen to the example whose Header is one of the app's own components, `page-header.tsx`. The
+ * example's designs otherwise use only its library's, whose elements have no lines in the project.
+ */
+export function addWelcome(): void {
+  const { doc } = example()
+
+  addContainer(doc, doc.main, {
+    id: "story-welcome",
+    name: "Welcome",
+    kind: "screen",
+    position: { x: -2400, y: -800 },
+    root: {
+      id: "story-welcome-page",
+      type: "layout",
+      style: { padding: { step: 32 } },
+      children: [
+        {
+          id: "story-welcome-header",
+          type: "component",
+          name: "Header",
+          component: "PageHeader",
+          props: { title: "Welcome back", description: "Pick up where you left off." }
+        }
+      ]
+    }
+  })
+}
+
+/** The title Welcome's Header draws, which `page-header.tsx` writes. */
+export function welcomeTitle(): HTMLElement {
+  const title = layerElement("Welcome", "Header").querySelector("h1")
+
+  if (!title) {
+    throw new Error("Welcome's header draws no title")
+  }
+
+  return title
 }
 
 /** A layer of the example as its first frame on the canvas draws it, to point or drag at. */

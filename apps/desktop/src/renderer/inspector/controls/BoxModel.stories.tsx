@@ -3,7 +3,8 @@ import { useState } from "react"
 import { userEvent, within } from "storybook/test"
 import { PanelSection } from "../../chrome/PanelSection.tsx"
 import { BoxModel, BoxSizingField, type Measured, SpacingPreview, type SpacingHover, ValueFill } from "./box-model.tsx"
-import { Playground } from "./playground.tsx"
+import { ProjectData } from "./field-parts.tsx"
+import { Playground, useStandInProject } from "./playground.tsx"
 import { type Sides, sidesWrites } from "./sides-writes.ts"
 import { mergeWrites } from "./writes.ts"
 
@@ -91,24 +92,30 @@ function Spacing({
 }
 
 /** How strong the fill each value rests on could be, to compare: 60% as now, 40% and 25%. Hover one to see it lighten. */
-export const FillStrengths: Story = {
-  render: () => (
-    <div className="flex flex-wrap items-start gap-6 bg-background p-6 text-foreground">
-      {(
-        [
-          ["bg-background/60", "60%"],
-          ["bg-background/40", "40%"],
-          ["bg-background/25", "25%"]
-        ] as const
-      ).map(([fill, name]) => (
-        <div key={fill} className="flex w-80 flex-col gap-2">
-          <p className="text-sm font-medium">{name}</p>
-          <ValueFill value={fill}>
-            <StrengthBox />
-          </ValueFill>
-        </div>
-      ))}
-    </div>
+export const FillStrengths: Story = { render: () => <Strengths /> }
+
+function Strengths() {
+  const project = useStandInProject()
+
+  return (
+    <ProjectData value={project}>
+      <div className="flex flex-wrap items-start gap-6 bg-background p-6 text-foreground">
+        {(
+          [
+            ["bg-background/60", "60%"],
+            ["bg-background/40", "40%"],
+            ["bg-background/25", "25%"]
+          ] as const
+        ).map(([fill, name]) => (
+          <div key={fill} className="flex w-80 flex-col gap-2">
+            <p className="text-sm font-medium">{name}</p>
+            <ValueFill value={fill}>
+              <StrengthBox />
+            </ValueFill>
+          </div>
+        ))}
+      </div>
+    </ProjectData>
   )
 }
 

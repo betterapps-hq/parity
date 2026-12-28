@@ -225,7 +225,7 @@ export function Pills({ options, picked = 0 }: { options: string[]; picked?: num
 /** Someone's avatar with a dot: green while they're in a project, none once they've left. */
 export function HereAvatar({ person, size = 28, away }: { person: Person; size?: number; away?: boolean }) {
   return (
-    <span className="relative shrink-0">
+    <span className="relative shrink-0" data-faded={away || undefined}>
       <Avatar person={person} size={size} className={away ? "opacity-50" : ""} />
       {!away && (
         <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-[oklch(0.75_0.17_162)] ring-2 ring-background" />

@@ -2,7 +2,7 @@ import { layersSelection } from "@parity-app/editor"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { setLayout } from "../../chrome/layout.ts"
-import { design, example, layerElement, node, onCanvas } from "../../stories/fixtures.tsx"
+import { addWelcome, design, example, node, onCanvas, welcomeTitle } from "../../stories/fixtures.tsx"
 import { CodeExploration } from "./CodeExploration.tsx"
 import { setPicking } from "./inspect.ts"
 
@@ -24,16 +24,20 @@ type Story = StoryObj<typeof meta>
 
 const panel = () => within(document.body)
 
-/** The Code panel in the inspector's place, a layer of the Sign in screen selected, or nothing, and Sign in framed. */
-const selecting = (layer: string | undefined, then?: () => Promise<void>) =>
+/** The Code panel in the inspector's place, a layer of a screen selected, or nothing, and the screen framed. */
+const selecting = (screen: "Sign in" | "Welcome", layer: string | undefined, then?: () => Promise<void>) =>
   onCanvas(
-    ["Sign in"],
+    [screen],
     () => {
+      if (screen === "Welcome") {
+        addWelcome()
+      }
+
       setPicking(false)
       setLayout({ right: false })
 
       if (layer) {
-        example().selection.set(layersSelection(design("Sign in"), [node("Sign in", layer)]))
+        example().selection.set(layersSelection(design(screen), [node(screen, layer)]))
       }
     },
     then
@@ -45,39 +49,33 @@ async function codePanel(): Promise<HTMLElement> {
 }
 
 /**
- * The sign in card, selected: its component and file, the elements it draws with the file and line each is written
- * on, as the code nests them, and the first one's lines, its own highlighted.
+ * The header, one of the app's own components, selected: its component and file, the elements it draws with the file
+ * and line each is written on, as the code nests them, and the first one's lines, its own highlighted.
  */
-export const ComponentLayer: Story = selecting("Sign in card", async () => {
+export const ComponentLayer: Story = selecting("Welcome", "Header", async () => {
   const section = within(await codePanel())
-  await expect(await section.findByText("src/components/ui/card.tsx", undefined, { timeout: 10_000 })).toBeVisible()
-  await section.findAllByText(/^card\.tsx:\d+$/, undefined, { timeout: 10_000 })
-  await section.findAllByText(/^input\.tsx:\d+$/)
+  await expect(await section.findByText("src/components/page-header.tsx", undefined, { timeout: 10_000 })).toBeVisible()
+  await section.findAllByText(/^page-header\.tsx:\d+$/, undefined, { timeout: 10_000 })
 })
 
-/** An element picked from the list, the email field's input: outlined on the canvas, with its lines below. */
-export const ElementPicked: Story = selecting("Sign in card", async () => {
+/** An element picked from the list, the header's title: outlined on the canvas, with its lines below. */
+export const ElementPicked: Story = selecting("Welcome", "Header", async () => {
   const section = within(await codePanel())
-  const row = (await section.findAllByRole("button", { name: /^input\s*input\.tsx:\d+$/ }, { timeout: 10_000 }))[0]!
+  const row = (await section.findAllByRole("button", { name: /^h1\s*page-header\.tsx:\d+$/ }, { timeout: 10_000 }))[0]!
   await userEvent.click(row)
   await waitFor(() => expect(row).toHaveAttribute("aria-current", "true"))
-  await section.findByText(/^input\.tsx:\d+$/, { selector: "[data-slot=code-block-header] *" })
+  await section.findByText(/^page-header\.tsx:\d+$/, { selector: "[data-slot=code-block-header] *" })
 })
 
 /**
- * Inspect on, with the pointer over the email field: the canvas outlines the input the project's `input.tsx` writes,
+ * Inspect on, with the pointer over the header: the canvas outlines the title the project's `page-header.tsx` writes,
  * with its tag, file and line. A click would pick it and select the layer it's in.
  */
-export const Inspecting: Story = selecting("Sign in card", async () => {
+export const Inspecting: Story = selecting("Welcome", "Header", async () => {
   await userEvent.click(within(await codePanel()).getByRole("button", { name: /Inspect/ }))
-  const input = layerElement("Sign in", "Sign in card").querySelector("input")
-
-  if (!input) {
-    throw new Error("The sign in card draws no input")
-  }
-
-  const box = input.getBoundingClientRect()
-  input.dispatchEvent(
+  const title = welcomeTitle()
+  const box = title.getBoundingClientRect()
+  title.dispatchEvent(
     new PointerEvent("pointermove", {
       bubbles: true,
       composed: true,
@@ -86,41 +84,36 @@ export const Inspecting: Story = selecting("Sign in card", async () => {
     })
   )
   const overlay = document.querySelector<HTMLElement>("[data-inspect-overlay]")!
-  await within(overlay).findByText(/^input\.tsx:\d+$/, undefined, { timeout: 5000 })
+  await within(overlay).findByText(/^page-header\.tsx:\d+$/, undefined, { timeout: 5000 })
 })
 
 /** A library's component, the sign in error's alert: it's from the library, so its elements have no lines here. */
-export const LibraryComponent: Story = selecting("Sign in error", async () => {
+export const LibraryComponent: Story = selecting("Sign in", "Sign in error", async () => {
   await within(await codePanel()).findByText(/so its elements have no lines in the project/)
 })
 
 /** Nothing selected: the panel says what to select, and Inspect picks an element on the canvas instead. */
-export const NothingSelected: Story = selecting(undefined, async () => {
+export const NothingSelected: Story = selecting("Sign in", undefined, async () => {
   await within(await codePanel()).findByText("Select a component")
 })
 
 /**
- * Picking with nothing selected: Inspect, then a click on the email field selects the layer the input is in and shows
- * where the input is written.
+ * Picking with nothing selected: Inspect, then a click on the header's title selects the layer it's in and shows where it's
+ * written.
  */
-export const PickedOnCanvas: Story = selecting(undefined, async () => {
+export const PickedOnCanvas: Story = selecting("Welcome", undefined, async () => {
   await userEvent.click(await within(await codePanel()).findByRole("button", { name: /Inspect/ }))
-  const input = layerElement("Sign in", "Sign in card").querySelector("input")
-
-  if (!input) {
-    throw new Error("The sign in card draws no input")
-  }
-
-  const box = input.getBoundingClientRect()
+  const title = welcomeTitle()
+  const box = title.getBoundingClientRect()
   const at = { bubbles: true, cancelable: true, composed: true, button: 0, pointerId: 1, isPrimary: true }
   const point = { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 }
-  input.dispatchEvent(new PointerEvent("pointermove", { ...at, ...point }))
-  input.dispatchEvent(new PointerEvent("pointerdown", { ...at, ...point, buttons: 1 }))
+  title.dispatchEvent(new PointerEvent("pointermove", { ...at, ...point }))
+  title.dispatchEvent(new PointerEvent("pointerdown", { ...at, ...point, buttons: 1 }))
   const code = within(await codePanel())
-  await code.findByText(/^input\.tsx:\d+$/, { selector: "[data-slot=code-block-header] *" }, { timeout: 5000 })
+  await code.findByText(/^page-header\.tsx:\d+$/, { selector: "[data-slot=code-block-header] *" }, { timeout: 5000 })
 })
 
 /** A text layer, the terms under the card: Parity's own layer, drawn from the design file, has no line to show. */
-export const ParityLayer: Story = selecting("Terms", async () => {
+export const ParityLayer: Story = selecting("Sign in", "Terms", async () => {
   await within(await codePanel()).findByText(/is Parity's own layer/)
 })

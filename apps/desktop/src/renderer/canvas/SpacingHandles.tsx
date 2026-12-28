@@ -437,7 +437,12 @@ function TypeBox(props: {
               </button>
             }
           />
-          <PopoverContent data-spacing-picker className="w-72 p-0" align="start">
+          <PopoverContent
+            aria-label={`Tokens for ${props.name.toLowerCase()}`}
+            data-spacing-picker
+            className="w-72 p-0"
+            align="start"
+          >
             <Command>
               <CommandInput placeholder="Search spacing" className="h-8 text-xs" />
               <CommandList className="max-h-72">

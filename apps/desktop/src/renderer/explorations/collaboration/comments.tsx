@@ -338,7 +338,7 @@ function ConfirmDelete({ first, onCancel, onDelete }: { first?: boolean; onCance
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-2.5 text-xs">
+    <div className="flex flex-col gap-2 rounded-lg border border-destructive/40 bg-background p-2.5 text-xs">
       <span>
         <span className="font-medium">Delete this comment?</span>{" "}
         <span className="text-muted-foreground">
@@ -1118,7 +1118,10 @@ export function Thread({
         </div>
       )}
       {shown.length > 0 && (
-        <div className={`flex max-h-[26rem] flex-col overflow-y-auto p-1.5 ${thread.resolved ? "opacity-70" : ""}`}>
+        <div
+          data-faded={thread.resolved || undefined}
+          className="flex max-h-[26rem] flex-col overflow-y-auto p-1.5 data-faded:opacity-70"
+        >
           {shown.map((comment, index) => (
             <Fragment key={comment.id}>
               <Comment
@@ -1171,6 +1174,7 @@ export function ThreadRow({ thread, selected }: { thread: ThreadData; selected?:
   return (
     <button
       type="button"
+      data-faded={thread.resolved || undefined}
       className={`flex w-full gap-2.5 rounded-lg px-2.5 py-2.5 text-left ${selected ? "bg-accent" : "hover:bg-muted/40"}`}
     >
       <Avatar person={first.author} size={24} className={thread.resolved ? "opacity-60" : ""} />

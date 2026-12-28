@@ -511,17 +511,13 @@ export const OpenedWithEverythingInside: Story = {
   }
 }
 
-/**
- * * pressed on Pricing opens every screen beside it, as in any tree, and no code component, since those are another
- * group (PAR-187).
- */
+/** * pressed on Pricing opens every screen beside it, as in any tree (PAR-187). */
 export const OpenedWithItsSiblings: Story = {
   loaders: [() => openProject("example")],
   play: async () => {
     await userEvent.click(row("Pricing"))
     await userEvent.keyboard("*")
     await waitFor(() => expect(row("Dashboard")).toHaveAttribute("aria-expanded", "true"))
-    await expect(row("PlanCard")).toHaveAttribute("aria-expanded", "false")
   }
 }
 

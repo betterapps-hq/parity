@@ -171,7 +171,7 @@ export const ContrastFix: Story = {
     await userEvent.click(apply!)
     await panel.findByText("Checking again", undefined, slowly)
     const root = example().doc.design(design("Pricing"))!.root
-    await expect(JSON.stringify(root)).toContain('"foreground":"foreground"')
+    await expect(JSON.stringify(root)).toContain('"color":{"token":"foreground"}')
     // Checked after the change, so it's not out of date.
     await waitFor(() => expect(panel.queryByText("Checking again")).toBeNull(), slowly)
     await expect(panel.queryByText("This screen changed after it was checked.")).toBeNull()

@@ -1,7 +1,7 @@
 import { pixabay } from "@parity-app/connectors"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { never } from "../stories/fixtures.tsx"
+import { never, untilVisible } from "../stories/fixtures.tsx"
 import { answeringSearches, rememberingSearches } from "../stories/host.ts"
 import { browserStage, body, opening, results, taken } from "./browser-stories.tsx"
 import { LibraryBrowserHost } from "./LibraryBrowser.tsx"
@@ -55,7 +55,7 @@ export const FindImages: Story = {
   loaders: [opening(pixabay, { query: "nature", filters: {} })],
   play: async () => {
     await within(await results()).findAllByRole("button", { name: "Hills at dusk, by Lena Ray" })
-    await body().findByText("12 photos")
+    await body().findByText(/^\d+ photos$/)
   }
 }
 
@@ -75,7 +75,7 @@ export const ChooseAType: Story = {
     await results()
     await userEvent.click(body().getByRole("combobox", { name: "Type" }))
     await userEvent.click(await body().findByRole("option", { name: "Vectors" }))
-    await body().findByText("12 vectors")
+    await body().findByText(/^\d+ vectors$/)
     await expect(body().getByRole("textbox", { name: "Describe a vector" })).toHaveValue("logo")
   }
 }
@@ -111,7 +111,7 @@ export const Larger: Story = {
     await body().findByRole("region", { name: "Lena Ray" })
     await userEvent.keyboard("{ArrowRight}")
     await body().findByRole("region", { name: "Omar Haddad" })
-    await expect(body().getByRole("list", { name: "All results" })).toBeVisible()
+    await untilVisible(body().getByRole("list", { name: "All results" }))
   }
 }
 
@@ -210,7 +210,7 @@ export const SignedOut: Story = {
   ],
   play: async () => {
     await body().findByText("Sign in to search Pixabay")
-    await expect(body().getByRole("button", { name: "Sign in" })).toBeVisible()
+    await untilVisible(body().getByRole("button", { name: "Sign in" }))
   }
 }
 

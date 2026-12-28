@@ -120,11 +120,11 @@ export function SettingsView({
       return
     }
 
-    const row = pane.current?.querySelector<HTMLElement>(`[data-setting="${marked}"]`)
-
-    row?.scrollIntoView({ block: "center" })
-
     const timer = setTimeout(() => {
+      // Found only now, since a dialog that opens on a setting draws its rows after this effect first runs.
+      const row = pane.current?.querySelector<HTMLElement>(`[data-setting="${marked}"]`)
+
+      row?.scrollIntoView({ block: "center" })
       row
         ?.querySelector<HTMLElement>("[data-control] button, [data-control] input, [data-control] [role=combobox]")
         ?.focus({ preventScroll: true })

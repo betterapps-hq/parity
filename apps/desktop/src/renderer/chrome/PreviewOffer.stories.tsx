@@ -1,8 +1,8 @@
 import type { PreviewOffer } from "@parity-app/project"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, within } from "storybook/test"
+import { userEvent, within } from "storybook/test"
 import { AppWindow } from "../App.tsx"
-import { clearNotifications, holdToast, openProject } from "../stories/fixtures.tsx"
+import { clearNotifications, holdToast, openProject, untilVisible } from "../stories/fixtures.tsx"
 import { Window } from "./chrome-fixtures.tsx"
 import { offerPreviewFile, PreviewOfferDialog } from "./PreviewOffer.tsx"
 
@@ -92,7 +92,7 @@ export const Reviewing: Story = {
   play: async () => {
     offerPreviewFile(appF, wrote, () => undefined)
     await userEvent.click(await body().findByRole("button", { name: "Review" }))
-    await expect(await body().findByRole("dialog", { name: "Write a preview file?" })).toBeVisible()
+    await untilVisible(body().findByRole("dialog", { name: "Write a preview file?" }))
   }
 }
 
@@ -101,7 +101,7 @@ export const LeavesOneOut: Story = {
   play: async () => {
     offerPreviewFile(severalProviders, wrote, () => undefined)
     await userEvent.click(await body().findByRole("button", { name: "Review" }))
-    await expect(await body().findByText(/SessionProvider is left out/)).toBeVisible()
+    await untilVisible(body().findByText(/SessionProvider is left out/))
   }
 }
 

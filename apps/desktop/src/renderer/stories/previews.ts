@@ -24,7 +24,7 @@ function picture(src: string, width: number, height: number): PreviewImage {
 /**
  * Real previews of the example's UI kit in Parity's dark theme, as the offscreen renderer made them (PAR-207), by the
  * name each is kept under: a component's, or a variant's, as `Button?variant=outline`. The kit is Shadcn Nova's now,
- * whose components are asked for by their library's prefix, as `nova/Button`.
+ * whose components are asked for by their library's prefix, as `shadcn/Button`.
  */
 export const kitPictures = new Map([
   ["Button", picture(button, 164, 96)],

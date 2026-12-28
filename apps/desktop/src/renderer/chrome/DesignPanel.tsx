@@ -341,6 +341,7 @@ function NotePanel({ noteKey }: { noteKey: string }) {
     <PanelSection title="Text on the canvas">
       <textarea
         key={note.note.text}
+        aria-label="Text on the canvas"
         defaultValue={note.note.text}
         rows={5}
         onBlur={(event) => {

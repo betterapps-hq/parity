@@ -915,7 +915,7 @@ export function ThemeMark({ label, theme }: { label: string; theme: { name: stri
 export function DoesNothing({ reason, children }: { reason: string; children: ReactNode }) {
   return (
     <Hint label="Does nothing here" detail={reason}>
-      <div className="opacity-50">
+      <div data-faded className="opacity-50">
         <span className="sr-only">Does nothing here. {reason}</span>
         {children}
       </div>
@@ -2831,12 +2831,12 @@ export function ValueField<T>({
     </>
   )
 
-  const boxExtra = `flex-1 ${room} ${disabled ? "opacity-50" : ""}`
+  const boxExtra = `flex-1 ${room} data-faded:opacity-50`
   const changed = useChanged()
 
   const box = (
     <Hint label={hintLabel} detail={hintDetail} hidden={open} wait>
-      <div className={bare ? bareBox(error, boxExtra) : fieldBox(error, boxExtra)}>
+      <div data-faded={disabled || undefined} className={bare ? bareBox(error, boxExtra) : fieldBox(error, boxExtra)}>
         {changed && <ChangeMark />}
         {labelSlot}
         {picker?.swatch !== undefined && (
