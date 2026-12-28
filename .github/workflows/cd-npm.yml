@@ -96,7 +96,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
       - name: Make the published version latest
         env:
           VERSION: ${{ inputs.version || needs.cli-version.outputs.version }}
