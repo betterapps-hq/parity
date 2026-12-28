@@ -2,6 +2,7 @@ import { VideoLength, VideoPlayer, VideoPreview } from "@parity-app/media-player
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
+import { untilVisible } from "../stories/fixtures.tsx"
 
 /**
  * The video player PAR-841 puts where videos play: larger in the library browser, on a Media card, and as a preview on
@@ -62,7 +63,7 @@ export const Larger: Story = {
     await userEvent.keyboard("{Home}{ArrowRight}")
     await waitFor(() => expect(video.currentTime).toBeCloseTo(5, 0))
     await expect(scrubber).toHaveAttribute("aria-valuetext", "5 seconds")
-    await expect(controls.getByText("0:05 / 0:12")).toBeVisible()
+    await untilVisible(controls.getByText("0:05 / 0:12"))
 
     // Up turns a muted video up from silence; the slider turns it up or down too.
     await userEvent.keyboard("{ArrowUp}")
@@ -75,7 +76,7 @@ export const Larger: Story = {
 
     await userEvent.click(controls.getByRole("button", { name: "Mute" }))
     await expect(video.muted).toBe(true)
-    await expect(controls.getByRole("button", { name: "Full screen" })).toBeVisible()
+    await untilVisible(controls.getByRole("button", { name: "Full screen" }))
 
     // Nothing around the player saw the keys it took.
     await expect(around).not.toHaveBeenCalled()
@@ -111,7 +112,7 @@ export const OnCard: Story = {
 
     await userEvent.keyboard("m")
     await expect(video.muted).toBe(false)
-    await expect(controls.getByRole("button", { name: "Mute" })).toBeVisible()
+    await untilVisible(controls.getByRole("button", { name: "Mute" }))
 
     await userEvent.keyboard("{End}")
     await waitFor(() => expect(controls.getByText("0:12 / 0:12")).toBeVisible())
@@ -125,7 +126,7 @@ export const OnCard: Story = {
     await waitFor(() => expect(stand && getComputedStyle(stand).opacity).toBe("1"))
     await userEvent.keyboard("{Home}")
     await expect(video.muted).toBe(true)
-    await expect(controls.getByRole("button", { name: "Unmute" })).toBeVisible()
+    await untilVisible(controls.getByRole("button", { name: "Unmute" }))
 
     // Escape puts it away, back to Mute, and goes no further.
     const around = fn()
@@ -135,7 +136,7 @@ export const OnCard: Story = {
     await expect(controls.getByRole("button", { name: "Unmute" })).toHaveFocus()
     await waitFor(() => expect(stand && getComputedStyle(stand).opacity).toBe("0"))
     await expect(around).not.toHaveBeenCalled()
-    await expect(controls.getByText("0:12 / 0:12")).toBeVisible()
+    await untilVisible(controls.getByText("0:12 / 0:12"))
   }
 }
 

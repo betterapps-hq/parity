@@ -107,7 +107,7 @@ export const Searching: Story = {
     const box = within(canvasElement)
     await userEvent.type(box.getByRole("combobox"), "me")
     const list = within(await within(document.body).findByRole("listbox", undefined, slowly))
-    await expect(list.getByRole("option", { name: "Medium" })).toBeVisible()
+    await untilVisible(list.getByRole("option", { name: "Medium" }))
     await expect(list.queryByRole("option", { name: "Red" })).toBeNull()
     await userEvent.click(list.getByRole("option", { name: "Medium" }))
     await expect(box.getByText("Medium")).toBeVisible()

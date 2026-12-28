@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useEffect } from "react"
 import { expect, userEvent, within } from "storybook/test"
 import type { TelemetryState } from "../../shared/protocol.ts"
+import { untilVisible } from "../stories/fixtures.tsx"
 import { defaultTelemetry, setStoryTelemetry } from "../stories/host.ts"
 import { AboutDialog } from "./AboutDialog.tsx"
 import { closeDialog, openDialog } from "./app-dialogs.ts"
@@ -63,7 +64,7 @@ export const TurningOff: Story = {
     const description = await dialog.findByText("Errors and crashes, sent to the Parity team to help fix bugs.")
     await userEvent.click(share)
     await expect(share).not.toBeChecked()
-    await expect(description).toBeVisible()
+    await untilVisible(description)
   }
 }
 
