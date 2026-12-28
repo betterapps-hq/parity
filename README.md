@@ -54,7 +54,7 @@ on Windows and macOS because these builds have no publisher signature:
 
 ## Developing Parity
 
-You need [Node 24](https://nodejs.org) and [pnpm 12](https://pnpm.io). Parity is developed on Windows, and CI runs on
+You need [Node 26](https://nodejs.org) and [pnpm 12](https://pnpm.io). Parity is developed on Windows, and CI runs on
 Windows, macOS and Linux.
 
 ```sh
