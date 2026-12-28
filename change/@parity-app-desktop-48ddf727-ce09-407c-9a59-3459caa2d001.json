@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "Stories wait for a select's menu to close before they end",
+  "packageName": "@parity-app/desktop",
+  "email": "ajcraswell@gmail.com",
+  "dependentChangeType": "none"
+}

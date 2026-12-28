@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
+import { menuGone } from "../../chrome/inspector-stories.tsx"
 import { Field } from "./field-row.tsx"
 import { type LineStyle, LineStyleField } from "./line-style.tsx"
 
@@ -39,5 +40,6 @@ export const Dashed: Story = {
     await userEvent.click(page.getByRole("combobox", { name: "Border style" }))
     await userEvent.click(await page.findByRole("option", { name: "Dashed" }))
     await expect(page.getByRole("combobox", { name: "Border style" })).toHaveTextContent("Dashed")
+    await menuGone()
   }
 }

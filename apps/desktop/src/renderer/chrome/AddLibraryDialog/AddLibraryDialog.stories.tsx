@@ -3,7 +3,7 @@ import { useState } from "react"
 import { expect, fn, userEvent, within } from "storybook/test"
 import type { CatalogLibrary } from "../../../shared/protocol.ts"
 import { storyCatalog, storyPreview } from "../../stories/libraries.ts"
-import { slowly } from "../inspector-stories.tsx"
+import { menuGone, slowly } from "../inspector-stories.tsx"
 import { AddLibraryDialog } from "./AddLibraryDialog.tsx"
 import { offeredLibraries } from "./offeredLibraries.ts"
 
@@ -96,6 +96,7 @@ export const ShadcnSettings: Story = {
     await userEvent.click(dialog.getByRole("combobox", { name: "Theme" }))
     const listbox = await within(document.body).findByRole("listbox", undefined, slowly)
     await userEvent.click(within(listbox).getByRole("option", { name: "Lyra" }))
+    await menuGone()
     await expect(dialog.getByRole("button", { name: "Add Shadcn" })).toBeEnabled()
   }
 }
